@@ -1,0 +1,351 @@
+#include <Wire.h>
+#include <VL53L0X.h>
+#include <WiFi.h>
+#include <WebServer.h>
+#include <LittleFS.h>
+#include <Adafruit_NeoPixel.h>
+#include <math.h>
+
+// ================== KONFIGURASI AP ==================
+const char* ap_ssid     = "SmartBottle";
+const char* ap_password = "botolpintar"; // min 8 karakter
+
+#define PIN_LED_RING  4
+#define PIN_BUZZER    2
+#define NUM_LEDS      12
+
+#define JARAK_KOSONG  295
+#define JARAK_PENUH   118
+#define KAPASITAS_ML  700
+
+VL53L0X sensor;
+bool sensorOK = false; // true hanya kalau VL53L0X berhasil init; webserver tetap jalan walau false
+WebServer server(80);
+Adafruit_NeoPixel ring(NUM_LEDS, PIN_LED_RING, NEO_GRB + NEO_KHZ800);
+
+#define FILTER_SIZE 7
+int bacaan[FILTER_SIZE];
+int idxFilter = 0;
+bool filterPenuh = false;
+
+bool buzzerAktif = false;
+int buzzerSisaBeep = 0;
+unsigned long buzzerTimer = 0;
+bool buzzerSedangBunyi = false;
+
+bool cariBotolAktif = false;
+unsigned long cariBotolMulai = 0;
+unsigned long cariBotolFrameTimer = 0;
+uint16_t cariBotolHue = 0;
+
+const unsigned long CARI_BOTOL_DURASI = 3000;
+const unsigned long CARI_BOTOL_FRAME  = 15;
+const uint16_t CARI_BOTOL_HUE_STEP    = 300;
+
+int compare(const void* a, const void* b) {
+  return (*(int*)a - *(int*)b);
+}
+
+int bacaJarakFiltered() {
+  if (!sensorOK) return -1; // sensor mati -> web tetap jalan, data kirim volume 0
+  int raw = sensor.readRangeContinuousMillimeters();
+  if (sensor.timeoutOccurred() || raw > 1200) return -1;
+  bacaan[idxFilter] = raw;
+  idxFilter = (idxFilter + 1) % FILTER_SIZE;
+  if (idxFilter == 0) filterPenuh = true;
+  int n = filterPenuh ? FILTER_SIZE : max(idxFilter, 1);
+  int temp[FILTER_SIZE];
+  for (int i = 0; i < n; i++) temp[i] = bacaan[i];
+  qsort(temp, n, sizeof(int), compare);
+  return temp[n / 2];
+}
+
+int hitungVolume(int jarak) {
+  jarak = constrain(jarak, JARAK_PENUH, JARAK_KOSONG);
+  float persen = (float)(JARAK_KOSONG - jarak) / (JARAK_KOSONG - JARAK_PENUH) * 100.0;
+  return round(persen / 100.0 * KAPASITAS_ML);
+}
+
+void updateLED(int persen) {
+  ring.clear();
+  uint32_t warna;
+  if (persen > 60)      warna = ring.Color(0, 200, 0);
+  else if (persen > 20) warna = ring.Color(255, 165, 0);
+  else                  warna = ring.Color(200, 0, 0);
+  for (int i = 0; i < NUM_LEDS; i++) ring.setPixelColor(i, warna);
+  ring.show();
+}
+
+void mulaiBuzzer() {
+  buzzerAktif = true;
+  buzzerSisaBeep = 6;
+  buzzerTimer = millis();
+  buzzerSedangBunyi = false;
+  digitalWrite(PIN_BUZZER, LOW);
+}
+
+void updateBuzzerNonBlocking() {
+  if (!buzzerAktif) return;
+  if (millis() - buzzerTimer >= 250) {
+    buzzerTimer = millis();
+    buzzerSedangBunyi = !buzzerSedangBunyi;
+    digitalWrite(PIN_BUZZER, buzzerSedangBunyi ? HIGH : LOW);
+    if (!buzzerSedangBunyi) {
+      buzzerSisaBeep--;
+      if (buzzerSisaBeep <= 0) {
+        buzzerAktif = false;
+        digitalWrite(PIN_BUZZER, LOW);
+      }
+    }
+  }
+}
+
+void mulaiCariBotol() {
+  cariBotolAktif = true;
+  cariBotolMulai = millis();
+  cariBotolFrameTimer = millis();
+  cariBotolHue = 0;
+}
+
+void updateCariBotolNonBlocking() {
+  if (!cariBotolAktif) return;
+  unsigned long elapsed = millis() - cariBotolMulai;
+
+  if (elapsed >= CARI_BOTOL_DURASI) {
+    cariBotolAktif = false;
+    ring.clear();
+    ring.show();
+    return;
+  }
+
+  if (millis() - cariBotolFrameTimer >= CARI_BOTOL_FRAME) {
+    cariBotolFrameTimer = millis();
+    float breathe = (sin((float)elapsed / 250.0) + 1.0) / 2.0;
+    uint8_t brightness = 90 + (uint8_t)(breathe * 165);
+
+    for (int i = 0; i < NUM_LEDS; i++) {
+      uint16_t hue = cariBotolHue + (uint16_t)((uint32_t)i * 65536UL / NUM_LEDS);
+      uint32_t warnaFull = ring.gamma32(ring.ColorHSV(hue, 255, 255));
+      uint8_t r = (uint8_t)(((warnaFull >> 16) & 0xFF) * brightness / 255);
+      uint8_t g = (uint8_t)(((warnaFull >> 8)  & 0xFF) * brightness / 255);
+      uint8_t b = (uint8_t)(( warnaFull        & 0xFF) * brightness / 255);
+      ring.setPixelColor(i, ring.Color(r, g, b));
+    }
+    ring.show();
+    cariBotolHue += CARI_BOTOL_HUE_STEP;
+  }
+}
+
+void mulaiCariBotolGabungan() {
+  mulaiCariBotol();
+  mulaiBuzzer();
+}
+
+// ================== DATA API (dipakai app React lewat fetch) ==================
+void handleData() {
+  int jarak  = bacaJarakFiltered();
+  int volume = jarak < 0 ? 0 : hitungVolume(jarak);
+  int persen = constrain(round((float)volume / KAPASITAS_ML * 100), 0, 100);
+
+  String status;
+  if (persen > 60)      status = "Optimal";
+  else if (persen > 20) status = "Perlu Minum";
+  else                  status = "Dehidrasi";
+
+  if (!cariBotolAktif) updateLED(persen);
+
+  String json = "{";
+  json += "\"volume\":"  + String(volume) + ",";
+  json += "\"persen\":"  + String(persen) + ",";
+  json += "\"jarak\":"   + String(jarak)  + ",";
+  json += "\"status\":\"" + status + "\"";
+  json += "}";
+
+  server.sendHeader("Access-Control-Allow-Origin", "*");
+  server.send(200, "application/json", json);
+}
+
+void handleBuzzer() {
+  server.sendHeader("Access-Control-Allow-Origin", "*");
+  server.send(200, "application/json", "{\"status\":\"ok\"}");
+  mulaiCariBotolGabungan();
+}
+
+void handleKalibrasi() {
+  int jarak = bacaJarakFiltered();
+  String json = "{";
+  json += "\"jarak_mm\":" + String(jarak) + ",";
+  json += "\"info\":\"Ukur BOTOL KOSONG -> isi ke JARAK_KOSONG. Ukur BOTOL PENUH -> isi ke JARAK_PENUH.\"";
+  json += "}";
+  server.sendHeader("Access-Control-Allow-Origin", "*");
+  server.send(200, "application/json", json);
+}
+
+// ================== SERVE FILE APP DARI LittleFS (versi .gz) ==================
+String getContentType(String path) {
+  if (path.endsWith(".html")) return "text/html";
+  if (path.endsWith(".css"))  return "text/css";
+  if (path.endsWith(".js"))   return "application/javascript";
+  if (path.endsWith(".json")) return "application/json";
+  if (path.endsWith(".png"))  return "image/png";
+  if (path.endsWith(".ico"))  return "image/x-icon";
+  if (path.endsWith(".svg"))  return "image/svg+xml";
+  return "text/plain";
+}
+
+bool serveGzipFile(String path) {
+  Serial.print("REQ: ");
+  Serial.println(path);
+  if (path.endsWith("/")) path += "index.html";
+  String gzPath = path + ".gz";
+
+  if (!LittleFS.exists(gzPath)) {
+    Serial.print("MISS: ");
+    Serial.println(gzPath);
+    return false;
+  }
+
+  File f = LittleFS.open(gzPath, "r");
+  if (!f) {
+    Serial.print("FAIL OPEN: ");
+    Serial.println(gzPath);
+    return false;
+  }
+  Serial.print("SERVE: ");
+  Serial.print(gzPath);
+  Serial.print(" (");
+  Serial.print(f.size());
+  Serial.println(" bytes)");
+  // JANGAN tambah sendHeader("Content-Encoding","gzip") di sini:
+  // streamFile() otomatis menambahkannya karena nama file berakhiran .gz
+  // (lihat _streamFileCore di core ESP32). Header ganda bikin Chrome
+  // decode 2x -> ERR_CONTENT_DECODING_FAILED.
+  server.sendHeader("Access-Control-Allow-Origin", "*");
+  server.sendHeader("Cache-Control", "public, max-age=3600");
+  server.streamFile(f, getContentType(path));
+  f.close();
+  return true;
+}
+
+void handleList() {
+  String out = "[";
+  File root = LittleFS.open("/");
+  File f = root.openNextFile();
+  bool first = true;
+  while (f) {
+    if (!first) out += ",";
+    out += "{\"name\":\"" + String(f.name()) + "\",\"size\":" + String(f.size()) + "}";
+    first = false;
+    f = root.openNextFile();
+  }
+  out += "]";
+  server.sendHeader("Access-Control-Allow-Origin", "*");
+  server.send(200, "application/json", out);
+}
+
+void handleFileRequest() {
+  String path = server.uri();
+  if (serveGzipFile(path)) return;
+
+  // fallback: SPA routing -> semua path yang gak ketemu file-nya, balikin index.html
+  if (serveGzipFile("/index.html")) return;
+
+  server.send(404, "text/plain", "File tidak ditemukan di LittleFS");
+}
+
+void setup() {
+  pinMode(PIN_BUZZER, INPUT_PULLDOWN);
+  delayMicroseconds(10);
+  pinMode(PIN_BUZZER, OUTPUT);
+  digitalWrite(PIN_BUZZER, LOW);
+
+  Serial.begin(115200);
+  delay(2000);
+
+  ring.begin();
+  ring.setBrightness(255);
+  ring.clear();
+  ring.show();
+
+  if (!LittleFS.begin(true)) { // true = format otomatis kalau belum ada filesystem
+    Serial.println("LittleFS GAGAL mount!");
+  } else {
+    Serial.println("LittleFS siap. Isi root:");
+    File root = LittleFS.open("/");
+    File f = root.openNextFile();
+    while (f) {
+      Serial.print(" - ");
+      Serial.print(f.name());
+      Serial.print(" (");
+      Serial.print(f.size());
+      Serial.println(")");
+      f = root.openNextFile();
+    }
+  }
+
+  WiFi.mode(WIFI_AP);
+  WiFi.setSleep(false); // cegah modem-sleep bikin AP hilang-muncul
+  // SuperMini: antena PCB kecil. TX 21dBm max malah overdrive PA -> sinyal cacat
+  // (EVM buruk) sehingga beacon sulit di-decode HP/laptop. 13dBm lebih bersih.
+  WiFi.setTxPower(WIFI_POWER_13dBm);
+  WiFi.softAPConfig(IPAddress(192,168,4,1), IPAddress(192,168,4,1), IPAddress(255,255,255,0));
+  bool apOK = WiFi.softAP(ap_ssid, ap_password, 1, 0, 4); // channel 1 (propagasi paling baik), max 4 klien
+  delay(500);
+  Serial.print("TX Power: ");
+  Serial.print((int)WiFi.getTxPower() / 4.0);
+  Serial.println(" dBm");
+  Serial.print("softAP status: ");
+  Serial.println(apOK ? "OK" : "GAGAL");
+
+  IPAddress ip = WiFi.softAPIP();
+  Serial.println("Access Point aktif!");
+  Serial.print("SSID: "); Serial.println(ap_ssid);
+  Serial.print("IP  : "); Serial.println(ip);
+
+  // Tes LED boot pakai intensitas rendah agar tidak brownout (12 LED @ brightness
+  // penuh + radio TX max bisa >500mA dan bikin ESP restart sehingga SSID hilang-muncul).
+  // Kalau nanti power sudah kuat (charger 5V 2A langsung), boleh naikkan lagi.
+  for (int i = 0; i < NUM_LEDS; i++) ring.setPixelColor(i, ring.Color(0, 60, 0));
+  ring.show();
+  delay(500);
+  ring.clear();
+  ring.show();
+
+  Wire.begin(8, 9);
+  if (!sensor.init()) {
+    Serial.println("VL53L0X GAGAL! Web tetap jalan, data sensor kirim -1.");
+    sensorOK = false;
+  } else {
+    sensor.setTimeout(500);
+    sensor.startContinuous();
+    sensorOK = true;
+    Serial.println("Sensor OK!");
+  }
+
+  for (int i = 0; i < NUM_LEDS; i++) ring.setPixelColor(i, ring.Color(0, 80, 0));
+  ring.show();
+  delay(1000);
+  ring.clear();
+  ring.show();
+
+  // Endpoint data JSON (dipanggil dari dalam app React yang di-serve di bawah)
+  // Didaftarkan SETELAH sensor init tapi server.begin() di bawah tidak lagi
+  // tergantung sensor: web selalu jalan walau sensor mati.
+  server.on("/data",      HTTP_GET, handleData);
+  server.on("/buzzer",    HTTP_GET, handleBuzzer);
+  server.on("/kalibrasi", HTTP_GET, handleKalibrasi);
+  server.on("/list",      HTTP_GET, handleList);
+  server.on("/",           HTTP_GET, handleFileRequest);
+
+  // Semua request lain (HTML/JS/CSS app) diserve dari LittleFS
+  server.onNotFound(handleFileRequest);
+
+  server.begin();
+  Serial.println("Server started di http://192.168.4.1");
+}
+
+void loop() {
+  server.handleClient();
+  updateBuzzerNonBlocking();
+  updateCariBotolNonBlocking();
+}
