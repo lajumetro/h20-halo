@@ -30,7 +30,7 @@ Botol pintar standalone: baca ketinggian air pakai VL53L0X, tampilkan status di 
 ## Struktur Repo
 
 ```
-CODE/
+firmware/
 ├── smart_bottle_standalone/
 │   ├── smart_bottle_standalone.ino   # sketch utama (351 baris)
 │   ├── data/                         # filesystem LittleFS — 36 file, ~525 KB
@@ -71,7 +71,7 @@ Get-ChildItem dist -Recurse -File | ForEach-Object {
     [IO.Compression.CompressionMode]::Compress
   ).Write([IO.File]::ReadAllBytes($_.FullName),0,$_.Length)
 }
-# copy isi dist/* → CODE/smart_bottle_standalone/data/
+# copy isi dist/* → firmware/smart_bottle_standalone/data/
 ```
 
 > Di repo ini `data/` sudah terisi 36 file siap upload. Jika update web, ulangi langkah di atas.
