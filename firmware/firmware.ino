@@ -15,6 +15,11 @@ const char* ap_password = "botolpintar"; // min 8 karakter
 #define PIN_BUZZER    2
 #define NUM_LEDS      12
 
+// Penghemat baterai: brightness global LED. 12 LED @255 bisa ~700mA (putih)
+// yang bikin baterai kecil drop dan WiFi mati. 100 ≈ 1/3 arus, masih terang.
+// Naikkan ke 255 hanya jika power dari charger 5V 2A.
+#define LED_BRIGHTNESS 100
+
 #define JARAK_KOSONG  295
 #define JARAK_PENUH   118
 #define KAPASITAS_ML  700
@@ -256,6 +261,10 @@ void handleFileRequest() {
 }
 
 void setup() {
+  // Hemat baterai: CPU 80MHz cukup untuk WiFi AP + webserver + sensor,
+  // hemat ~20-30mA dibanding 160MHz. NeoPixel (RMT) & I2C tetap normal.
+  setCpuFrequencyMhz(80);
+
   pinMode(PIN_BUZZER, INPUT_PULLDOWN);
   delayMicroseconds(10);
   pinMode(PIN_BUZZER, OUTPUT);
@@ -263,9 +272,12 @@ void setup() {
 
   Serial.begin(115200);
   delay(2000);
+  Serial.print("CPU: ");
+  Serial.print(getCpuFrequencyMhz());
+  Serial.println(" MHz");
 
   ring.begin();
-  ring.setBrightness(255);
+  ring.setBrightness(LED_BRIGHTNESS);
   ring.clear();
   ring.show();
 
