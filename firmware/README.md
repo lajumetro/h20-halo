@@ -139,10 +139,22 @@ Get-ChildItem dist -Recurse -File | ForEach-Object {
 
 WiFi.setSleep(false);
 WiFi.setTxPower(WIFI_POWER_13dBm);  // SuperMini: 13 dBm is cleaner than 21 dBm max
-WiFi.softAPConfig(IPAddress(192,168,4,1), IPAddress(192,168,4,1), IPAddress(255,255,255,0));
+WiFi.softAPConfig(IPAddress(192,168,4,1), IPAddress(192,168,4,1), IPAddress(255,255,255,0),
+                  IPAddress(192,168,4,2), IPAddress(192,168,4,1)); // explicit DHCP range + DNS (iPhone needs DNS)
 WiFi.softAP(ap_ssid, ap_password, 1, 0, 4); // channel 1, max 4 clients
+dnsServer.start(53, "*", IPAddress(192,168,4,1)); // wildcard captive-portal DNS
 Wire.begin(8, 9);
 ```
+
+## Battery Power (TP4056 path)
+
+Supported path: flat LiPo → TP4056 `B+/B-` → `OUT+/OUT-` → ESP 5V pin. This works for light loads, but this project peaks high (WiFi TX bursts + LEDs + sensor + buzzer). If WiFi dies on battery but works on USB:
+
+1. **Charge the LiPo full first** (4.2V). A half-empty pouch sags below LDO headroom under TX spikes.
+2. **Bulk capacitor 470–1000 µF + 100 nF ceramic** directly on ESP 5V–GND — absorbs TX bursts, the cheapest fix for "connects once then disappears".
+3. **Short, thick wires** everywhere in the power path; thin long jumpers drop too much voltage at 0.5–1A peaks.
+4. **Test with the TP4056 USB plugged in** (charger): if stable, the battery side is confirmed weak — replace with a bigger cell (18650) or add a 3.7V→5V 2A boost module.
+5. Firmware already trimmed baseline ~300 mA → ~120 mA (`LED_BRIGHTNESS 100`, CPU 80 MHz, single-shot VL53L0X, progress-bar LEDs). If still failing, lower `LED_BRIGHTNESS` to 50.
 
 Calibration: `GET /kalibrasi` while empty & full → update `JARAK_KOSONG` / `JARAK_PENUH` → re-upload sketch.
 
@@ -154,6 +166,7 @@ Calibration: `GET /kalibrasi` while empty & full → update `JARAK_KOSONG` / `JA
 | `ERR_CONTENT_DECODING_FAILED 200` / black screen | Duplicate `Content-Encoding: gzip` header (manual + `streamFile()` auto-add in core 3.3.8) | Never `sendHeader("Content-Encoding","gzip")` before `streamFile()` — already fixed in this sketch |
 | `Refused to connect` / `Site can't be reached` but SSID visible | `while(1)` after failed `sensor.init()` → `server.begin()` never reached | Fixed: `sensorOK` flag, web keeps running and reports `jarak:-1` |
 | AP appears/disappears | `WiFi.setSleep(true)` / 21 dBm TX overdrive / LED power drop | `setSleep(false)`, 13 dBm TX, lower boot brightness (60/80), 5V 2A charger + short cable |
+| WiFi dies on LiPo+TP4056 but works on USB | Battery sag + LDO headroom: 1S pouch (3.7–4.2V) dives under TX spikes, 3.3V rail follows | Charge full, 470–1000 µF bulk cap on 5V–GND, short thick wires, test with TP4056 USB plugged in; upgrade cell or add 3.7→5V boost if needed |
 | `Board details not available` | Never verified | Verify once before LittleFS upload |
 | `Could not open <port>` | Serial Monitor still open | Close Serial Monitor before uploading |
 | `/setting` black too | JS never loaded (truncated transfer) or IP unset | Check `view-source:http://192.168.4.1/` ends with `entry-*.js`; check `/list` & curl `manifest.json.gz` |
