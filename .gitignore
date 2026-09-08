@@ -15,6 +15,18 @@ build/
 # Duplicate web-export source (canonical copy is firmware/data/)
 firmware/smart_bottle_littlefs_data/
 
+# KiCad generated / personal / heavy
+*-backups/
+*.kicad_prl
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*.round-tracks-config
+*.stl
+*.step
+*.stp
+*.wrl
+_autosave-*
+
 # OS
 Thumbs.db
 desktop.ini
