@@ -1,6 +1,20 @@
-# SmartBottle Hardware (KiCad)
+# SmartBottle Hardware (KiCad) — REV2
 
 Board for the SmartBottle standalone project (ESP32-C3 SuperMini + VL53L0X + WS2812B ring + buzzer).
+
+> Current revision is **REV2**, which replaces the earlier (incorrect) REV1 upload.
+
+## Preview
+
+![PCB 3D top view](SmartBottle/preview/pcb-top.png)
+
+![Schematic](SmartBottle/preview/schematic.svg)
+
+Previews are generated with `kicad-cli` (v10):
+```powershell
+kicad-cli sch export svg --output hardware/SmartBottle/preview/schematic.svg SmartBottle.kicad_sch
+kicad-cli pcb render --output hardware/SmartBottle/preview/pcb-top.png --width 1920 --height 1280 --side top SmartBottle.kicad_pcb
+```
 
 ## Files
 

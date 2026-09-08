@@ -17,6 +17,7 @@ firmware/smart_bottle_littlefs_data/
 
 # KiCad generated / personal / heavy
 *-backups/
+.history/
 *.kicad_prl
 *.kicad_sch-bak
 *.kicad_pcb-bak

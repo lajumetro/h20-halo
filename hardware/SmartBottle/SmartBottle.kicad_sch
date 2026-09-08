@@ -1385,6 +1385,162 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:C_Small_US"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.254 1.778 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C_Small_US"
+				(at 0.254 -2.032 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "capacitor, small US symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_Small_US_0_1"
+				(polyline
+					(pts
+						(xy -1.524 0.508) (xy 1.524 0.508)
+					)
+					(stroke
+						(width 0.3048)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -1.524 -0.762)
+					(mid 0 -0.3734)
+					(end 1.524 -0.762)
+					(stroke
+						(width 0.3048)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_Small_US_1_1"
+				(pin passive line
+					(at 0 2.54 270)
+					(length 2.032)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 2.032)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "ESP32-C3-SuperMini:ESP32-C3-SuperMini"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -2154,8 +2310,8 @@
 		)
 	)
 	(rectangle
-		(start 16.51 15.875)
-		(end 168.275 97.155)
+		(start 15.24 13.335)
+		(end 167.005 94.615)
 		(stroke
 			(width 0)
 			(type dash)
@@ -2163,777 +2319,1027 @@
 		(fill
 			(type none)
 		)
-		(uuid "51036a21-e006-477b-b669-950f175ad99c")
+		(uuid "4fd1ac26-c8c9-47b1-aa95-7df63bf40510")
 	)
 	(text "SINGLE BOARD"
 		(exclude_from_sim no)
-		(at 25.4 19.304 0)
+		(at 24.13 16.764 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 		)
-		(uuid "8c6f1b63-d99a-4947-aa7d-a72dac7627f8")
+		(uuid "fa3b4521-5027-4cbc-9e55-61bdae17f225")
 	)
 	(junction
-		(at 114.3 73.66)
+		(at 121.92 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "0a84dfca-85ca-4224-b376-9269abd64192")
+		(uuid "032cd1d8-c3d1-4159-bb58-a369731c5c62")
 	)
 	(junction
-		(at 78.74 64.77)
+		(at 113.03 71.12)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "0bbfd070-f734-4c93-8e98-e3bbb7dba7a4")
+		(uuid "1f68d307-3bd1-42ff-b933-507a7f70aee2")
 	)
 	(junction
-		(at 95.25 64.77)
+		(at 116.84 62.23)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "11058708-40c6-4a0b-9286-aec0474ff826")
+		(uuid "258f86d8-b18e-4688-b6e5-95915058442f")
 	)
 	(junction
-		(at 57.15 41.91)
+		(at 35.56 66.04)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "5274508d-7861-4927-962f-324560ce3d42")
+		(uuid "3d5a1735-1a0d-4ed3-9323-465c496ecd8f")
 	)
 	(junction
-		(at 76.2 67.31)
+		(at 109.22 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "72bef26c-2719-41af-a15c-108a5fc7fabe")
+		(uuid "42614613-5a40-43df-919b-d006de12bcad")
 	)
 	(junction
-		(at 78.74 41.91)
+		(at 107.95 53.34)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "8024c0e1-5436-429c-84e2-65a45caf36f0")
+		(uuid "52cbf1b6-5d68-4d5a-9afb-e49add62a9ff")
 	)
 	(junction
-		(at 100.33 67.31)
+		(at 55.88 39.37)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "95fb2685-d4c6-4fbd-86ae-0567ea4617f3")
+		(uuid "5e3dd107-5fda-4f28-9e03-e3469592fe71")
 	)
 	(junction
-		(at 109.22 62.23)
+		(at 100.33 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "ba2b328c-d93a-4b0e-82ce-edbdb5bf1289")
+		(uuid "628c80da-7934-4cce-98af-12ee50957b5e")
 	)
 	(junction
-		(at 95.25 81.28)
+		(at 100.33 72.39)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "c585395a-df75-4d7c-a3b4-06433ae24864")
+		(uuid "694437b4-6802-41a2-876d-0e862e8ed4fb")
 	)
 	(junction
-		(at 43.18 60.96)
+		(at 109.22 72.39)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "f68f92d5-16b0-48a0-94a3-5a7e2d10e4bb")
+		(uuid "706d43d6-582f-4d77-82c9-1217eb7c2bb4")
+	)
+	(junction
+		(at 99.06 64.77)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "76af4d6b-a7c3-4242-b8aa-7eff07b43c0b")
+	)
+	(junction
+		(at 107.95 59.69)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7927ad3f-f384-4079-aabe-85c774b2a848")
+	)
+	(junction
+		(at 93.98 78.74)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7b4c93c8-16e4-401e-be11-69b70d9a453e")
+	)
+	(junction
+		(at 77.47 39.37)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "811176ef-38e8-44dc-9474-b0f95b1b2ca9")
+	)
+	(junction
+		(at 74.93 64.77)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8f11c992-6e4e-4c66-b1d1-879b8861d542")
+	)
+	(junction
+		(at 121.92 71.12)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c37cf62e-c833-4f52-875d-288f5a859dd0")
+	)
+	(junction
+		(at 29.21 64.77)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c69694ba-61a8-4fe5-a082-4a39de0d12fa")
+	)
+	(junction
+		(at 77.47 62.23)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ce258ebc-ca2f-4e21-a6da-2be84819d78a")
+	)
+	(junction
+		(at 41.91 58.42)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "de2f02a7-e70e-45db-860e-f898680cd1b1")
+	)
+	(junction
+		(at 93.98 62.23)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f267a0dc-7cc5-47e9-b0d9-ff27f0fdd4ef")
 	)
 	(no_connect
-		(at 147.32 52.07)
-		(uuid "1e36eb5a-0829-44f8-81ab-2580a4f7a4de")
+		(at 123.19 46.99)
+		(uuid "0b45de7e-da14-4285-8bae-b64b2fdc7f42")
 	)
 	(no_connect
-		(at 147.32 67.31)
-		(uuid "2f778058-dd64-4b94-aac9-8be82b8e1440")
+		(at 146.05 49.53)
+		(uuid "241fdd2e-1137-49ec-bdad-1996fc278b37")
 	)
 	(no_connect
-		(at 147.32 64.77)
-		(uuid "4d94a761-8125-4fc7-9dc7-60bc9ecfb293")
+		(at 123.19 54.61)
+		(uuid "29f76b81-ff93-4965-9e5f-3d9acdae7462")
 	)
 	(no_connect
-		(at 124.46 52.07)
-		(uuid "794ee842-2576-4075-87df-4b4a54da78fd")
+		(at 123.19 49.53)
+		(uuid "948d8182-63ab-478a-8192-421c352f04f7")
 	)
 	(no_connect
-		(at 147.32 62.23)
-		(uuid "afd68ebd-3843-41c1-b895-45b3e9b85e4b")
+		(at 146.05 46.99)
+		(uuid "a090951e-6314-4041-a04b-21ae7ec81fb8")
 	)
 	(no_connect
-		(at 124.46 49.53)
-		(uuid "b3fb958d-1ed7-4dfc-8790-967904c2b2ab")
+		(at 146.05 64.77)
+		(uuid "ba3c10df-cfac-470f-98ee-76584275d91e")
 	)
 	(no_connect
-		(at 124.46 57.15)
-		(uuid "b948c164-11c9-4423-a457-8de5ea9dfdb7")
+		(at 146.05 59.69)
+		(uuid "bb8861c8-0d4c-418d-a9e2-af2501be2889")
 	)
 	(no_connect
-		(at 147.32 49.53)
-		(uuid "e419ebf5-b148-496d-86f6-58ca5ff76f2f")
+		(at 146.05 52.07)
+		(uuid "cdc514cc-d07e-4ba9-806d-a4c5e7a29f3d")
 	)
 	(no_connect
-		(at 147.32 54.61)
-		(uuid "ed575d2e-aacb-4778-8a9e-6d1dfebcdb14")
+		(at 146.05 62.23)
+		(uuid "e24067fa-a3f2-4ad3-be67-9b766977fb40")
 	)
 	(wire
 		(pts
-			(xy 27.94 82.55) (xy 39.37 82.55)
+			(xy 100.33 52.07) (xy 123.19 52.07)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "07ba1533-5266-47fe-b6b4-7b51c98be7a4")
+		(uuid "007184bc-dac2-4381-b764-20f69118e183")
 	)
 	(wire
 		(pts
-			(xy 124.46 67.31) (xy 100.33 67.31)
+			(xy 60.96 39.37) (xy 60.96 36.83)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0d60eec5-d183-4d2a-9426-055a9400cb45")
+		(uuid "00deddf0-5832-4a2a-b185-7855247ef7d1")
 	)
 	(wire
 		(pts
-			(xy 95.25 64.77) (xy 124.46 64.77)
+			(xy 50.8 39.37) (xy 55.88 39.37)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1ac5c427-daf9-4a2d-9bb6-dd0f39108778")
+		(uuid "01f18acf-8569-4ad8-8da3-b1668144ff19")
 	)
 	(wire
 		(pts
-			(xy 52.07 41.91) (xy 57.15 41.91)
+			(xy 99.06 64.77) (xy 99.06 72.39)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1f9e401c-0deb-41d6-983f-bf8caa57cbeb")
+		(uuid "02b49b83-3716-4e82-b7aa-e3efccbe7b68")
 	)
 	(wire
 		(pts
-			(xy 124.46 62.23) (xy 109.22 62.23)
+			(xy 35.56 64.77) (xy 35.56 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "20a07b81-81af-42d3-b63c-170d886c961d")
+		(uuid "038f801a-584c-4c61-8c10-ee1d5dac5972")
 	)
 	(wire
 		(pts
-			(xy 71.12 62.23) (xy 71.12 49.53)
+			(xy 121.92 78.74) (xy 134.62 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "352e436c-ff94-4f8a-9935-dea8d4fc33df")
+		(uuid "066eff94-1a0e-4de9-b376-b046bdb88839")
 	)
 	(wire
 		(pts
-			(xy 59.69 64.77) (xy 78.74 64.77)
+			(xy 58.42 62.23) (xy 77.47 62.23)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "37196602-3eed-4189-a240-c5daddf31b31")
+		(uuid "06a5000a-c6f6-4bf1-b3a1-ef356ae07b5c")
 	)
 	(wire
 		(pts
-			(xy 114.3 74.93) (xy 114.3 73.66)
+			(xy 34.29 45.72) (xy 35.56 45.72)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "39dc95d4-4669-4ffe-9f01-fc8affb4b556")
+		(uuid "08c13ada-4d8a-4552-bf8a-52e25d5f63d4")
 	)
 	(wire
 		(pts
-			(xy 91.44 33.02) (xy 78.74 33.02)
+			(xy 29.21 64.77) (xy 29.21 63.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3f14df6a-bc00-4f6b-95b0-e02d0558ad24")
+		(uuid "091811f3-dd94-4b02-9ac3-38cf81d13e84")
 	)
 	(wire
 		(pts
-			(xy 30.48 54.61) (xy 30.48 55.88)
+			(xy 74.93 27.94) (xy 74.93 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "42388fb2-f5de-42f5-87ed-021c41a50df3")
+		(uuid "0b52df6e-2664-4074-b979-aa9f4c450d8e")
 	)
 	(wire
 		(pts
-			(xy 76.2 30.48) (xy 76.2 67.31)
+			(xy 69.85 59.69) (xy 69.85 46.99)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4268bb16-f6e7-4ad1-b888-a58e8721992c")
+		(uuid "0cba0db5-bdd3-48d3-b895-7fcebab16bb5")
 	)
 	(wire
 		(pts
-			(xy 36.83 68.58) (xy 43.18 68.58)
+			(xy 26.67 80.01) (xy 38.1 80.01)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "43fc99c3-9ec5-4a88-bafc-25e37a02b9b7")
+		(uuid "1429b48c-5003-47d6-ae49-02f27c016f28")
 	)
 	(wire
 		(pts
-			(xy 95.25 81.28) (xy 95.25 64.77)
+			(xy 57.15 64.77) (xy 62.23 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "492fe203-9e1c-4b3a-9d74-09649e7821ab")
+		(uuid "143b8de4-42d3-403f-b206-f56ac4d955c4")
 	)
 	(wire
 		(pts
-			(xy 30.48 60.96) (xy 43.18 60.96)
+			(xy 63.5 43.18) (xy 63.5 36.83)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5269b3ce-294a-4238-ae06-3b52695cf0e2")
+		(uuid "1bbb0a23-4aaa-4478-9d9d-b5f35e391454")
 	)
 	(wire
 		(pts
-			(xy 78.74 41.91) (xy 78.74 64.77)
+			(xy 121.92 77.47) (xy 121.92 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "539db557-f7ac-4f74-946e-442e1bbc8477")
+		(uuid "1bd6974e-ced4-4653-934c-99db42a5556c")
 	)
 	(wire
 		(pts
-			(xy 149.86 59.69) (xy 147.32 59.69)
+			(xy 93.98 82.55) (xy 93.98 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "55a75cf4-b53e-47fd-a41f-00f125c0fc88")
+		(uuid "1c1968db-3401-45bd-b9c4-7e304395b1aa")
 	)
 	(wire
 		(pts
-			(xy 100.33 74.93) (xy 114.3 74.93)
+			(xy 116.84 62.23) (xy 123.19 62.23)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "55f088fd-4d49-4119-a61c-ca2cb7cb27f2")
+		(uuid "20be588a-3a99-4a6e-b745-b9eca8ce7ce0")
 	)
 	(wire
 		(pts
-			(xy 58.42 67.31) (xy 58.42 60.96)
+			(xy 29.21 63.5) (xy 41.91 63.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5bb9c23d-d52a-4ab3-abbc-3aa1c535d6b6")
+		(uuid "243dfa65-e8f5-41d0-9f41-c7893e106e45")
 	)
 	(wire
 		(pts
-			(xy 64.77 45.72) (xy 64.77 39.37)
+			(xy 90.17 33.02) (xy 80.01 33.02)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5d27b48f-9214-45be-a598-9dee95ba457a")
+		(uuid "2600c0e2-97dc-442e-b3b7-706ecbcd1edd")
 	)
 	(wire
 		(pts
-			(xy 27.94 85.09) (xy 39.37 85.09)
+			(xy 41.91 60.96) (xy 24.13 60.96)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "68d502b8-a75d-443c-b063-8c45490c70bf")
+		(uuid "284dea47-3005-4f10-80b2-cddcb31b6621")
 	)
 	(wire
 		(pts
-			(xy 78.74 33.02) (xy 78.74 41.91)
+			(xy 90.17 30.48) (xy 77.47 30.48)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6b784ccd-9be4-43bc-a3bd-7596c26d7f3c")
+		(uuid "2b7b73b3-d001-417e-98b9-ce51620601f4")
 	)
 	(wire
 		(pts
-			(xy 91.44 30.48) (xy 76.2 30.48)
+			(xy 34.29 64.77) (xy 35.56 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6e3018c6-3f2e-452c-88fd-4b8b11aa7464")
+		(uuid "2c14a6ec-bce1-4934-92d0-199274c08e8e")
 	)
 	(wire
 		(pts
-			(xy 81.28 35.56) (xy 81.28 59.69)
+			(xy 113.03 72.39) (xy 113.03 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "724c6554-5f00-4742-ab2a-0fbac43fc128")
+		(uuid "2d7e9e7d-ec34-4436-89c3-24a01af506f8")
 	)
 	(wire
 		(pts
-			(xy 30.48 66.04) (xy 43.18 66.04)
+			(xy 93.98 78.74) (xy 100.33 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "76479476-4ead-4f92-88af-4b9585841b1a")
+		(uuid "353535cc-7bef-4c3c-b24c-12844820dfcf")
 	)
 	(wire
 		(pts
-			(xy 71.12 62.23) (xy 109.22 62.23)
+			(xy 111.76 39.37) (xy 77.47 39.37)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7b391962-45cc-4d32-be3d-ccc1c5405425")
+		(uuid "354ec597-3ce1-43e8-9b7f-d9e91d78bfc1")
 	)
 	(wire
 		(pts
-			(xy 95.25 85.09) (xy 95.25 81.28)
+			(xy 110.49 53.34) (xy 107.95 53.34)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8380566e-1138-4c2e-9387-6eb39531d27c")
+		(uuid "36b676fa-3fc3-42fe-b3c2-1efead9e6619")
 	)
 	(wire
 		(pts
-			(xy 62.23 41.91) (xy 62.23 39.37)
+			(xy 123.19 59.69) (xy 107.95 59.69)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8825a301-4102-4e9e-96c3-eddb4aaa1d85")
+		(uuid "3cc6c5be-c0be-48af-9b62-3ac46d98db62")
 	)
 	(wire
 		(pts
-			(xy 91.44 35.56) (xy 81.28 35.56)
+			(xy 35.56 67.31) (xy 35.56 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8d13d828-2541-48fd-b9df-5938aa5dd842")
+		(uuid "3fb543dd-1d8c-4ce1-a468-d486fffd3b6c")
 	)
 	(wire
 		(pts
-			(xy 113.03 41.91) (xy 78.74 41.91)
+			(xy 57.15 58.42) (xy 41.91 58.42)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "911261f7-1ea1-4ae5-bac9-544eeeb7e451")
+		(uuid "4116acb5-5527-4f71-ac7d-19e60a6e2228")
 	)
 	(wire
 		(pts
-			(xy 58.42 67.31) (xy 63.5 67.31)
+			(xy 77.47 62.23) (xy 93.98 62.23)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "94a66e98-d709-45b6-9a13-b59c7a9dd422")
+		(uuid "42ac2137-6da3-44fa-8893-f48ddfcd638a")
 	)
 	(wire
 		(pts
-			(xy 63.5 67.31) (xy 63.5 72.39)
+			(xy 109.22 78.74) (xy 121.92 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "95b1c100-504f-4b01-8c06-5995daa15f2b")
+		(uuid "44022151-4df8-4c27-873e-f581df463a74")
 	)
 	(wire
 		(pts
-			(xy 113.03 49.53) (xy 113.03 41.91)
+			(xy 77.47 39.37) (xy 77.47 62.23)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "97f572e6-54e5-43ca-85e6-a830987311e5")
+		(uuid "460f6cb3-0be4-492e-a375-ae353c691784")
 	)
 	(wire
 		(pts
-			(xy 71.12 49.53) (xy 57.15 49.53)
+			(xy 93.98 62.23) (xy 116.84 62.23)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "982b0e46-f859-46b6-99e4-3343942d8437")
+		(uuid "472d0ecc-2e3f-43d1-8f7d-25d49c37c9c0")
 	)
 	(wire
 		(pts
-			(xy 43.18 63.5) (xy 25.4 63.5)
+			(xy 64.77 69.85) (xy 64.77 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9e9dc7df-3193-4be7-babd-021e1878c5fa")
+		(uuid "5345b130-48b8-48ed-9015-b5410bb8b01d")
 	)
 	(wire
 		(pts
-			(xy 66.04 72.39) (xy 66.04 67.31)
+			(xy 100.33 78.74) (xy 109.22 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9ebdd741-8199-4e62-9675-da2e248f934a")
+		(uuid "538f8e79-b2c6-40c5-bfba-0e721f6e02f9")
 	)
 	(wire
 		(pts
-			(xy 27.94 58.42) (xy 43.18 58.42)
+			(xy 123.19 64.77) (xy 99.06 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a72007e1-124b-4cab-9a44-2d282bc3cce3")
+		(uuid "548d68de-ccb5-46bf-98e6-6cc39dabcd3c")
 	)
 	(wire
 		(pts
-			(xy 109.22 53.34) (xy 109.22 62.23)
+			(xy 34.29 43.18) (xy 35.56 43.18)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b09ad89e-4d69-4bad-906e-389ce061679c")
+		(uuid "5e7c4976-472e-4df2-a7ce-33a465ab8237")
 	)
 	(wire
 		(pts
-			(xy 101.6 54.61) (xy 124.46 54.61)
+			(xy 109.22 77.47) (xy 109.22 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b407eab2-345a-4bea-bbac-3a97db5c2c43")
+		(uuid "5f314c0e-cccb-43f2-8329-e52b2b6ac22e")
 	)
 	(wire
 		(pts
-			(xy 35.56 45.72) (xy 36.83 45.72)
+			(xy 111.76 46.99) (xy 111.76 39.37)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "bbd0b747-e7e2-4920-864f-30f8cda7e007")
+		(uuid "600db07f-fb02-45ba-815c-ad3266db64d6")
 	)
 	(wire
 		(pts
-			(xy 30.48 69.85) (xy 30.48 66.04)
+			(xy 35.56 66.04) (xy 41.91 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c3c7ece6-4c49-47ec-a4fb-ad3164de8629")
+		(uuid "6f09dd13-dd07-403b-8b97-bb0f021d0ce4")
 	)
 	(wire
 		(pts
-			(xy 30.48 55.88) (xy 43.18 55.88)
+			(xy 29.21 67.31) (xy 29.21 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c5f304dc-537d-49b8-a858-10686de4a81c")
+		(uuid "6f788dd2-9b6f-4590-8069-bc6cffa2bb26")
 	)
 	(wire
 		(pts
-			(xy 95.25 81.28) (xy 114.3 81.28)
+			(xy 107.95 50.8) (xy 107.95 53.34)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c6948176-9d2f-4ff4-ba67-78e36a1d31a5")
+		(uuid "7093e8eb-7f57-4e4c-9076-e7c8f9571e81")
 	)
 	(wire
 		(pts
-			(xy 57.15 49.53) (xy 57.15 41.91)
+			(xy 148.59 54.61) (xy 146.05 54.61)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c7c1f8a6-1e51-48a1-a0b5-6a250a65eb47")
+		(uuid "70bbafd4-bf55-4a62-a540-ad18bae8f1c3")
 	)
 	(wire
 		(pts
-			(xy 57.15 41.91) (xy 57.15 39.37)
+			(xy 69.85 46.99) (xy 55.88 46.99)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c86e4304-dc6a-41eb-9015-1a0fb8efaa08")
+		(uuid "71b6e9c5-9f6a-458b-85f0-bbcc334efdad")
 	)
 	(wire
 		(pts
-			(xy 66.04 67.31) (xy 76.2 67.31)
+			(xy 69.85 59.69) (xy 107.95 59.69)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "cfac91c6-5a08-41d6-bf8f-3f999c40c48d")
+		(uuid "827bb320-2418-4075-9a69-19c432663c88")
 	)
 	(wire
 		(pts
-			(xy 58.42 60.96) (xy 43.18 60.96)
+			(xy 107.95 53.34) (xy 107.95 59.69)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d0e4b874-190b-46ea-9cee-5cd9269ae779")
+		(uuid "832b018a-6686-4fea-b930-b2d3aed07fa3")
 	)
 	(wire
 		(pts
-			(xy 81.28 59.69) (xy 124.46 59.69)
+			(xy 148.59 57.15) (xy 146.05 57.15)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d3eec1c8-0ae5-486e-a78a-9da193b5ecb3")
+		(uuid "8ad38999-c165-4893-afec-f3ef7bfe1718")
 	)
 	(wire
 		(pts
-			(xy 78.74 64.77) (xy 95.25 64.77)
+			(xy 29.21 58.42) (xy 41.91 58.42)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d77eb98f-5cc2-4103-85a2-d3b34e3a1a61")
+		(uuid "8d5fc8ca-bc79-4aa3-9a7c-f442c49b970d")
 	)
 	(wire
 		(pts
-			(xy 59.69 39.37) (xy 59.69 64.77)
+			(xy 93.98 78.74) (xy 93.98 62.23)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d896ed54-f7a7-44a8-8f93-0a676e3cfd25")
+		(uuid "929d4fcc-0a55-4094-8c99-8c1a3ad83900")
 	)
 	(wire
 		(pts
-			(xy 100.33 67.31) (xy 76.2 67.31)
+			(xy 64.77 64.77) (xy 74.93 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d9d2142a-c0e0-488c-b9c1-8294d9fba3f3")
+		(uuid "986aaa94-4f9c-474a-af19-715c7760a6a9")
 	)
 	(wire
 		(pts
-			(xy 35.56 48.26) (xy 36.83 48.26)
+			(xy 29.21 53.34) (xy 41.91 53.34)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e3b18a98-df3f-4a11-b7b1-7c1a729416e4")
+		(uuid "9d9c83d7-74b4-49f9-abea-c2d94b36506a")
 	)
 	(wire
 		(pts
-			(xy 100.33 67.31) (xy 100.33 74.93)
+			(xy 80.01 33.02) (xy 80.01 57.15)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e5571f5a-29fe-4657-ba34-f686c99733dc")
+		(uuid "9e75c6e6-2dad-4f22-b6de-e789c7ef4c09")
 	)
 	(wire
 		(pts
-			(xy 149.86 57.15) (xy 147.32 57.15)
+			(xy 134.62 71.12) (xy 121.92 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f94124fb-c158-44a7-9051-a5311acbe7f8")
+		(uuid "a1036763-3d11-4c70-a5ab-cc007d191cb3")
 	)
 	(wire
 		(pts
-			(xy 113.03 49.53) (xy 101.6 49.53)
+			(xy 109.22 72.39) (xy 113.03 72.39)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "fa25c56b-fead-422f-9c4d-7dd39260666a")
+		(uuid "aa7814d8-b7fa-4cf8-94a8-da94a3d3a1c3")
 	)
 	(wire
 		(pts
-			(xy 36.83 69.85) (xy 36.83 68.58)
+			(xy 90.17 27.94) (xy 74.93 27.94)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ff0624b6-ca01-48db-9530-759879c89f3c")
+		(uuid "b332319e-3c6e-4467-99bf-698ee582d220")
 	)
-	(label "GND_CHARGE"
-		(at 27.94 85.09 0)
+	(wire
+		(pts
+			(xy 100.33 77.47) (xy 100.33 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5653672-cae2-4354-a36a-7e6e2df41f57")
+	)
+	(wire
+		(pts
+			(xy 62.23 64.77) (xy 62.23 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c519a0bb-ab81-4dc0-8444-a982ec096f32")
+	)
+	(wire
+		(pts
+			(xy 121.92 71.12) (xy 113.03 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c8b1da28-645b-45a2-8e9b-e4a63ee5ab34")
+	)
+	(wire
+		(pts
+			(xy 99.06 72.39) (xy 100.33 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9e662ba-4a0b-4190-9af5-40500b695b81")
+	)
+	(wire
+		(pts
+			(xy 55.88 46.99) (xy 55.88 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cbed2b69-f461-428d-a538-f4459afef10c")
+	)
+	(wire
+		(pts
+			(xy 57.15 64.77) (xy 57.15 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d82b45bd-f664-4a60-b87c-3b5a87701002")
+	)
+	(wire
+		(pts
+			(xy 29.21 52.07) (xy 29.21 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d909f3b1-d10c-433e-b5dc-191840a468c8")
+	)
+	(wire
+		(pts
+			(xy 26.67 55.88) (xy 41.91 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db2b7202-e012-4818-9b49-0ff3b3b885b2")
+	)
+	(wire
+		(pts
+			(xy 100.33 72.39) (xy 109.22 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e3e2faa4-bd8f-4d04-b080-576f440110f0")
+	)
+	(wire
+		(pts
+			(xy 58.42 36.83) (xy 58.42 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e5283155-517c-4721-9909-fd8819e3dc09")
+	)
+	(wire
+		(pts
+			(xy 80.01 57.15) (xy 123.19 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e90865c4-c1f1-4a30-ad55-856f690ccad8")
+	)
+	(wire
+		(pts
+			(xy 77.47 30.48) (xy 77.47 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec88ee4e-6cc7-4b81-9507-872eee45ef06")
+	)
+	(wire
+		(pts
+			(xy 111.76 46.99) (xy 100.33 46.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ecfbec93-4caa-461d-a907-b16382e41ce6")
+	)
+	(wire
+		(pts
+			(xy 121.92 72.39) (xy 121.92 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ee00444c-5072-4631-b0cf-9f1f529a80af")
+	)
+	(wire
+		(pts
+			(xy 116.84 53.34) (xy 116.84 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f039cfaf-3605-4f0a-a097-e9f19e71d1e5")
+	)
+	(wire
+		(pts
+			(xy 115.57 53.34) (xy 116.84 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f1b339e4-d964-4f77-8889-a41d6f0696a5")
+	)
+	(wire
+		(pts
+			(xy 99.06 64.77) (xy 74.93 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f70030ba-7539-43fb-be02-a87066159f13")
+	)
+	(wire
+		(pts
+			(xy 26.67 82.55) (xy 38.1 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f72516e9-13af-4672-9158-68e680d5cbdd")
+	)
+	(wire
+		(pts
+			(xy 55.88 39.37) (xy 55.88 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fdffd555-52cb-4bfd-9fab-8fd6d3b9ac9a")
+	)
+	(label "BATT_OUT"
+		(at 29.21 58.42 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "0df88993-7337-4305-82d0-899db9dbd18c")
+		(uuid "19394f38-e6ed-4d72-a55d-94db94540763")
 	)
-	(label "SDA"
-		(at 64.77 45.72 90)
+	(label "VIN_CHARGE"
+		(at 26.67 80.01 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "1e5492e1-bdab-4476-a708-0a5aabf0b589")
-	)
-	(label "GND_CHARGE"
-		(at 30.48 58.42 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "35c27ced-e9c7-4a4f-9a60-985d27fe8012")
-	)
-	(label "5V"
-		(at 114.3 67.31 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5027254c-8631-4476-89a6-05c5a9cdcfdb")
-	)
-	(label "SDA"
-		(at 149.86 59.69 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "636dba10-35e0-40ad-ba40-72b76576483e")
+		(uuid "1e328bbd-fd24-4bde-83b7-a0ca8c73f480")
 	)
 	(label "SCL"
-		(at 149.86 57.15 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6c8cae20-dffd-42c6-b650-d125838f160f")
-	)
-	(label "SCL"
-		(at 62.23 41.91 270)
+		(at 60.96 39.37 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "9f16da78-4ce9-49c2-ab08-66402ef31874")
+		(uuid "583596f5-02c6-485e-901d-7864da174262")
 	)
-	(label "VIN_CHARGE"
-		(at 27.94 82.55 0)
+	(label "GND_CHARGE"
+		(at 29.21 55.88 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "a0975a36-5286-4560-a94c-f55ab0dc3309")
-	)
-	(label "VIN_CHARGE"
-		(at 30.48 55.88 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "af989e4b-49f2-40a9-9ee9-e845275bb4ab")
-	)
-	(label "BATT_OUT"
-		(at 30.48 60.96 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e67c4794-6020-4645-ada3-8a9ed7c92ff1")
+		(uuid "87509615-15ee-44b2-b7d7-5cdda410940f")
 	)
 	(label "3V3"
-		(at 52.07 41.91 0)
+		(at 50.8 39.37 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "f8080cfe-0783-4699-8cd1-ab40deaae20c")
+		(uuid "ab94d06e-2c70-4a41-a0e8-c6c041fbc395")
+	)
+	(label "VIN_CHARGE"
+		(at 29.21 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ac46f4ac-0c84-4a45-a2cd-4092cc284726")
+	)
+	(label "SCL"
+		(at 148.59 54.61 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c5f99274-7b72-47e7-b657-5858c9f8993c")
+	)
+	(label "SDA"
+		(at 148.59 57.15 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "db80f0e1-064f-4388-a492-851949729f83")
+	)
+	(label "SDA"
+		(at 63.5 43.18 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dca07b62-8638-486a-a90d-74c9ce92342d")
+	)
+	(label "5V"
+		(at 113.03 64.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e948366d-623c-41e8-bbc7-d477dc7f4130")
+	)
+	(label "GND_CHARGE"
+		(at 26.67 82.55 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f3ab70ad-8aa4-409d-b538-b53ff70709f0")
 	)
 	(global_label "B+"
 		(shape input)
-		(at 30.48 69.85 270)
+		(at 34.29 43.18 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2941,9 +3347,9 @@
 			)
 			(justify right)
 		)
-		(uuid "08078a30-a9c2-4d39-aef0-f0e2703b1513")
+		(uuid "5f578a1d-55ea-4472-aca6-9b4d7fabc4a2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 30.48 75.6776 90)
+			(at 28.4624 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2957,7 +3363,7 @@
 	)
 	(global_label "B-"
 		(shape input)
-		(at 36.83 69.85 270)
+		(at 35.56 67.31 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2965,33 +3371,9 @@
 			)
 			(justify right)
 		)
-		(uuid "bf150913-26af-47d3-b884-62e3b9331273")
+		(uuid "71c97855-06ef-45e6-a69f-6f79ac874559")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 36.83 75.6776 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "B-"
-		(shape input)
-		(at 35.56 48.26 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "c0c47269-2669-4413-b1cd-516524d017ee")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 29.7324 48.26 0)
+			(at 35.56 73.1376 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3005,7 +3387,7 @@
 	)
 	(global_label "B+"
 		(shape input)
-		(at 35.56 45.72 180)
+		(at 29.21 67.31 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3013,9 +3395,9 @@
 			)
 			(justify right)
 		)
-		(uuid "fd5cfb50-39ea-45e4-8800-1c579a4dbd87")
+		(uuid "772ae5a9-94a8-4ab6-8097-b358b3812c07")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 29.7324 45.72 0)
+			(at 29.21 73.1376 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3027,42 +3409,19 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "Connector:Conn_01x02_Socket")
-		(at 66.04 77.47 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
+	(global_label "B-"
+		(shape input)
+		(at 34.29 45.72 180)
 		(fields_autoplaced yes)
-		(uuid "22035b32-524e-4ef2-a70f-a46c32b402d3")
-		(property "Reference" "J6"
-			(at 67.31 75.5649 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right)
 		)
-		(property "Value" "SWITCH"
-			(at 67.31 78.1049 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
-			(at 66.04 77.47 0)
+		(uuid "8d2c4afa-d320-4e65-ab91-98358c32b05d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 28.4624 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3070,338 +3429,13 @@
 				(font
 					(size 1.27 1.27)
 				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 66.04 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x02, script generated"
-			(at 66.04 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "0f5515f8-5721-4973-908e-f7681d6c1008")
-		)
-		(pin "1"
-			(uuid "edc2107e-70ee-4fd0-b66f-7ba0b7a5a6ca")
-		)
-		(instances
-			(project "SmartBottle"
-				(path "/4646d1fa-f114-4d49-b2e0-cc2c1aa6d44b"
-					(reference "J6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "ESP32-C3-SuperMini:ESP32-C3-SuperMini")
-		(at 135.89 55.88 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "342633f9-1a9d-479d-ad66-418bb4ce177a")
-		(property "Reference" "U1"
-			(at 135.89 72.898 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "ESP32-C3-SuperMini"
-			(at 135.89 45.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "ESP32-C3-SuperMini:ESP32-C3-SuperMini"
-			(at 135.89 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 135.89 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 135.89 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "4"
-			(uuid "42bbceb8-30f7-4b0a-bf37-236d339f476b")
-		)
-		(pin "7"
-			(uuid "d5f47af5-3533-4089-86ec-c592e21dab12")
-		)
-		(pin "2"
-			(uuid "0d505353-d93c-476d-adc4-1d1c907096a5")
-		)
-		(pin "8"
-			(uuid "e189a3b1-5eb1-4781-8775-d2280843f3d3")
-		)
-		(pin "22"
-			(uuid "4a27a14f-2f36-4492-913d-d3d2d023f52a")
-		)
-		(pin "20"
-			(uuid "f58e80da-d83d-49a0-af18-15d41e1cc1d8")
-		)
-		(pin "10"
-			(uuid "13097680-9877-49cc-a487-9a8c97369113")
-		)
-		(pin "6"
-			(uuid "763c1494-c632-483c-8213-1cfda032fab6")
-		)
-		(pin "3"
-			(uuid "08cc6bdc-06fd-45dc-bc85-db6fcbfc5f75")
-		)
-		(pin "21"
-			(uuid "ddf6768a-b68f-4876-ae8f-e4cad3c383f8")
-		)
-		(pin "23"
-			(uuid "2e672567-edb8-4ef3-9dde-05edb3427256")
-		)
-		(pin "24"
-			(uuid "d56feea9-560a-4090-8e56-ff537bae6c50")
-		)
-		(pin "0"
-			(uuid "00da40ff-a931-4813-bf9a-365c2d9d0a66")
-		)
-		(pin "1"
-			(uuid "7a93db1d-e297-45cb-a950-fc070dd0617a")
-		)
-		(pin "5"
-			(uuid "aa96f265-ca45-4d67-a4c5-eef25deade78")
-		)
-		(pin "9"
-			(uuid "46d3de35-1cad-46dd-8901-8346f050b994")
-		)
-		(instances
-			(project "SmartBottle"
-				(path "/4646d1fa-f114-4d49-b2e0-cc2c1aa6d44b"
-					(reference "U1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:Conn_01x03_Socket")
-		(at 96.52 33.02 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "3bdc1f7b-52e8-4855-a31f-d7d4563295d1")
-		(property "Reference" "J2"
-			(at 97.79 31.7499 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "LED CONN"
-			(at 97.79 34.2899 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
-			(at 96.52 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 96.52 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x03, script generated"
-			(at 96.52 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "3"
-			(uuid "671760f1-5bd6-4083-a458-fe197322e487")
-		)
-		(pin "1"
-			(uuid "be88c082-4043-4424-b575-775ae046afb2")
-		)
-		(pin "2"
-			(uuid "0c5afeda-7601-479d-96fc-0073547fa3ed")
-		)
-		(instances
-			(project "SmartBottle"
-				(path "/4646d1fa-f114-4d49-b2e0-cc2c1aa6d44b"
-					(reference "J2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C_Polarized")
-		(at 114.3 77.47 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5f603aec-0e42-42da-8188-4e914177e6a0")
-		(property "Reference" "C1"
-			(at 118.11 75.3109 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "C_Polarized"
-			(at 118.11 77.8509 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_THT:C_Radial_D10.0mm_H20.0mm_P5.00mm"
-			(at 115.2652 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 114.3 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Polarized capacitor"
-			(at 114.3 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "8619d742-eb58-404d-8258-5d23f83e8b7d")
-		)
-		(pin "1"
-			(uuid "d06d8de9-5fcd-4042-8ca4-21cfe2de285f")
-		)
-		(instances
-			(project "SmartBottle"
-				(path "/4646d1fa-f114-4d49-b2e0-cc2c1aa6d44b"
-					(reference "C1")
-					(unit 1)
-				)
+				(justify right)
 			)
 		)
 	)
 	(symbol
 		(lib_id "Connector:Conn_01x06_Socket")
-		(at 48.26 60.96 0)
+		(at 46.99 58.42 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3410,9 +3444,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "6db613b0-e282-41d0-a3b0-41b693221109")
+		(uuid "02d5edec-375c-437f-8948-5064e706aa1e")
 		(property "Reference" "J1"
-			(at 49.53 60.9599 0)
+			(at 48.26 58.4199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3423,7 +3457,7 @@
 			)
 		)
 		(property "Value" "TP4056"
-			(at 49.53 63.4999 0)
+			(at 48.26 60.9599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3434,7 +3468,7 @@
 			)
 		)
 		(property "Footprint" "TP4056-18650-master:TP4056-18650"
-			(at 48.26 60.96 0)
+			(at 46.99 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3445,7 +3479,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 48.26 60.96 0)
+			(at 46.99 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3456,7 +3490,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x06, script generated"
-			(at 48.26 60.96 0)
+			(at 46.99 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3467,22 +3501,22 @@
 			)
 		)
 		(pin "5"
-			(uuid "0c969d34-7c5c-4d8c-9b8b-838f666df419")
+			(uuid "34956a80-a209-471c-bcf0-7755f0be6136")
 		)
 		(pin "6"
-			(uuid "c4183774-5537-48d0-94eb-cb3c529a6428")
+			(uuid "63e0aaf5-a79f-4281-b3ac-f3a15121c54c")
 		)
 		(pin "2"
-			(uuid "fd07ece8-ecb4-4f8b-a95e-7ed4c3528e3f")
+			(uuid "0b1b88ab-34af-4826-8d2f-d3868d3fc893")
 		)
 		(pin "4"
-			(uuid "d924ec17-e3fb-4d92-b44a-dde8aed2a6bc")
+			(uuid "a96b4999-6233-43bc-b6ce-f7495a63dcf1")
 		)
 		(pin "3"
-			(uuid "c9042bee-7339-48a7-b77e-88f9129c6a35")
+			(uuid "d4dc9349-24d2-4f90-a2b0-0a4cbfa15e3a")
 		)
 		(pin "1"
-			(uuid "20e9b7dd-ed67-47af-8d68-53cbf2bed641")
+			(uuid "8abe6e8e-aaa2-44ac-8287-6f9d7c20ac14")
 		)
 		(instances
 			(project "SmartBottle"
@@ -3494,8 +3528,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_01x02_Socket")
-		(at 44.45 82.55 0)
+		(lib_id "Device:C_Small_US")
+		(at 31.75 64.77 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3504,31 +3538,29 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "82727c39-3112-43e5-abe8-63f360086527")
-		(property "Reference" "J3"
-			(at 45.72 82.5499 0)
+		(uuid "05142ba9-cd12-4972-b3f7-cfbf95915966")
+		(property "Reference" "C6"
+			(at 31.877 58.42 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "CHARGING INPUT"
-			(at 45.72 85.0899 0)
+		(property "Value" "47uF"
+			(at 31.877 60.96 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
-			(at 44.45 82.55 0)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+			(at 31.75 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3539,7 +3571,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 44.45 82.55 0)
+			(at 31.75 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3549,8 +3581,8 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated"
-			(at 44.45 82.55 0)
+		(property "Description" "capacitor, small US symbol"
+			(at 31.75 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3559,25 +3591,25 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "2"
-			(uuid "a49df81d-5d84-429e-be0a-ab06464f6089")
 		)
 		(pin "1"
-			(uuid "4aec1e5e-13de-40c6-9c6f-ba893108d329")
+			(uuid "2c45fc07-0b79-4bb1-a00b-26cf3b9c1ec8")
+		)
+		(pin "2"
+			(uuid "3e49147b-24e9-45a8-a9c6-a238ec724bdf")
 		)
 		(instances
 			(project "SmartBottle"
 				(path "/4646d1fa-f114-4d49-b2e0-cc2c1aa6d44b"
-					(reference "J3")
+					(reference "C6")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_01x02_Socket")
-		(at 41.91 45.72 0)
+		(lib_id "Device:C_Small_US")
+		(at 121.92 74.93 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3586,9 +3618,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "9b067553-3d45-4aa9-9548-74c48446a523")
-		(property "Reference" "J5"
-			(at 43.18 45.7199 0)
+		(uuid "21afcefd-6c79-47e3-a972-6a7584fa26e9")
+		(property "Reference" "C4"
+			(at 124.46 73.7869 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3598,8 +3630,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BATT"
-			(at 43.18 48.2599 0)
+		(property "Value" "47uF"
+			(at 124.46 76.3269 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3609,8 +3641,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
-			(at 41.91 45.72 0)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+			(at 121.92 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3621,7 +3653,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 41.91 45.72 0)
+			(at 121.92 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3631,8 +3663,90 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated"
-			(at 41.91 45.72 0)
+		(property "Description" "capacitor, small US symbol"
+			(at 121.92 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bb048a38-771f-43f4-8065-997c497ac6ca")
+		)
+		(pin "2"
+			(uuid "9dccdb5b-581e-4a67-9539-dffcce48932c")
+		)
+		(instances
+			(project "SmartBottle"
+				(path "/4646d1fa-f114-4d49-b2e0-cc2c1aa6d44b"
+					(reference "C4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small_US")
+		(at 100.33 74.93 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "30424be7-b86c-4d5d-b65a-1cd176a91a58")
+		(property "Reference" "C3"
+			(at 102.87 73.7869 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 102.87 76.3269 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+			(at 100.33 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 100.33 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "capacitor, small US symbol"
+			(at 100.33 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3643,15 +3757,15 @@
 			)
 		)
 		(pin "2"
-			(uuid "9a70fe80-13b6-46b9-acdb-aee52e73768c")
+			(uuid "4160e6d2-3d23-40a7-9f96-24c4d4c26806")
 		)
 		(pin "1"
-			(uuid "0a62e93a-c081-4723-9c32-3933bc61a6a5")
+			(uuid "e588595e-d0f6-4bb3-8418-28931241e2ec")
 		)
 		(instances
 			(project "SmartBottle"
 				(path "/4646d1fa-f114-4d49-b2e0-cc2c1aa6d44b"
-					(reference "J5")
+					(reference "C3")
 					(unit 1)
 				)
 			)
@@ -3659,7 +3773,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 95.25 85.09 0)
+		(at 24.13 60.96 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3668,9 +3782,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "b4bfaf9d-d16c-4377-8329-b3e2147afc30")
-		(property "Reference" "#PWR03"
-			(at 95.25 91.44 0)
+		(uuid "3d229fbf-bf85-4fa9-851d-aaa6d82f5698")
+		(property "Reference" "#PWR04"
+			(at 24.13 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3681,7 +3795,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 95.25 90.17 0)
+			(at 24.13 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3691,7 +3805,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 95.25 85.09 0)
+			(at 24.13 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3702,7 +3816,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 95.25 85.09 0)
+			(at 24.13 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3713,7 +3827,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 95.25 85.09 0)
+			(at 24.13 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3724,7 +3838,85 @@
 			)
 		)
 		(pin "1"
-			(uuid "1d3752b7-778c-4e83-8615-115b2fd1d8e5")
+			(uuid "7252405b-2259-46ec-8036-b5b20077de96")
+		)
+		(instances
+			(project "SmartBottle"
+				(path "/4646d1fa-f114-4d49-b2e0-cc2c1aa6d44b"
+					(reference "#PWR04")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 93.98 82.55 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3db45f3e-9e75-45ab-8ead-41702e7e0a59")
+		(property "Reference" "#PWR03"
+			(at 93.98 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 93.98 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 93.98 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 93.98 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 93.98 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cec4d42a-696b-4dc3-910b-01328f580c89")
 		)
 		(instances
 			(project "SmartBottle"
@@ -3737,7 +3929,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_01x04_Socket")
-		(at 59.69 34.29 90)
+		(at 58.42 31.75 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3746,9 +3938,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "bccf28e2-e481-43dc-803b-8402eac65a8c")
+		(uuid "551326cd-0c55-4fa7-87bd-c662eb19d380")
 		(property "Reference" "J4"
-			(at 60.96 29.21 90)
+			(at 59.69 26.67 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3758,7 +3950,7 @@
 			)
 		)
 		(property "Value" "SENSOR CONN"
-			(at 60.96 31.75 90)
+			(at 59.69 29.21 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3768,7 +3960,7 @@
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
-			(at 59.69 34.29 0)
+			(at 58.42 31.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3779,7 +3971,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 59.69 34.29 0)
+			(at 58.42 31.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3790,7 +3982,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x04, script generated"
-			(at 59.69 34.29 0)
+			(at 58.42 31.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3801,16 +3993,16 @@
 			)
 		)
 		(pin "2"
-			(uuid "94ffcebf-f85e-41f5-8c9b-bea07c8a9fcb")
+			(uuid "7828278b-50b5-48b2-9706-cb19770d0e6c")
 		)
 		(pin "3"
-			(uuid "afb1ce1e-e878-4b1b-a27a-48b20f8011fc")
+			(uuid "e89d0dfd-3f6f-4448-925e-0dd6e9006f9a")
 		)
 		(pin "1"
-			(uuid "21badc8f-6053-4b7a-a7e8-9367201b95ec")
+			(uuid "658d824a-40d4-4f7b-8fe2-000e1f39aeda")
 		)
 		(pin "4"
-			(uuid "a6350835-bb8f-45ef-87ee-4981676f037b")
+			(uuid "bea8881a-44c9-4b94-a24d-3018daf23beb")
 		)
 		(instances
 			(project "SmartBottle"
@@ -3822,8 +4014,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 25.4 63.5 0)
+		(lib_id "Device:Buzzer")
+		(at 97.79 49.53 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3832,10 +4024,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "dbe3062b-4c0a-4563-aff0-d7550432fc3e")
-		(property "Reference" "#PWR04"
-			(at 25.4 69.85 0)
-			(hide yes)
+		(uuid "5c357837-a362-4d41-aa1c-ff1c675f4f69")
+		(property "Reference" "BZ1"
+			(at 97.0349 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3844,8 +4035,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 25.4 68.58 0)
+		(property "Value" "Buzzer"
+			(at 97.0349 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3854,8 +4045,8 @@
 				)
 			)
 		)
-		(property "Footprint" ""
-			(at 25.4 63.5 0)
+		(property "Footprint" "Buzzer_Beeper:F_TMB_113New"
+			(at 98.425 52.07 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3866,7 +4057,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 25.4 63.5 0)
+			(at 98.425 52.07 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3876,8 +4067,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 25.4 63.5 0)
+		(property "Description" "Buzzer, polarized"
+			(at 97.79 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3888,20 +4079,23 @@
 			)
 		)
 		(pin "1"
-			(uuid "9253766b-5082-41b2-b957-d7816cdb1f64")
+			(uuid "ad647532-e11a-482e-9000-e14cc2366f72")
+		)
+		(pin "2"
+			(uuid "f739f329-b284-4083-943b-1c02c6a98fe3")
 		)
 		(instances
 			(project "SmartBottle"
 				(path "/4646d1fa-f114-4d49-b2e0-cc2c1aa6d44b"
-					(reference "#PWR04")
+					(reference "BZ1")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 109.22 53.34 0)
+		(lib_id "Connector:Conn_01x02_Socket")
+		(at 43.18 80.01 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3910,9 +4104,91 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "dc6b43e1-5ae6-46ea-ab48-ba0bd637651c")
+		(uuid "5d6b9996-616c-476a-a620-c7585d876a27")
+		(property "Reference" "J3"
+			(at 44.45 80.0099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "CHARGING INPUT"
+			(at 44.45 82.5499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
+			(at 43.18 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 43.18 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x02, script generated"
+			(at 43.18 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "915b529e-e2d2-4646-8d8e-3a724c16b24e")
+		)
+		(pin "1"
+			(uuid "72773003-3598-4e5d-a994-ae8245e5a270")
+		)
+		(instances
+			(project "SmartBottle"
+				(path "/4646d1fa-f114-4d49-b2e0-cc2c1aa6d44b"
+					(reference "J3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 107.95 50.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "80d18144-e00e-4a7a-aa22-cbcf3715358e")
 		(property "Reference" "#PWR01"
-			(at 109.22 57.15 0)
+			(at 107.95 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3923,7 +4199,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 109.22 48.26 0)
+			(at 107.95 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3933,7 +4209,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 109.22 53.34 0)
+			(at 107.95 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3944,7 +4220,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 109.22 53.34 0)
+			(at 107.95 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3955,7 +4231,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 109.22 53.34 0)
+			(at 107.95 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3966,7 +4242,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "c3f00201-cb3b-4cf0-beef-62f78cc3cc4e")
+			(uuid "37710451-4c3b-4ce7-8e7a-133e92bb2265")
 		)
 		(instances
 			(project "SmartBottle"
@@ -3978,9 +4254,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 114.3 73.66 0)
-		(mirror y)
+		(lib_id "Device:C_Small_US")
+		(at 113.03 53.34 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3988,10 +4263,10 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ebaef170-f9ab-438e-b52b-0f7a70faddea")
-		(property "Reference" "#PWR02"
-			(at 114.3 77.47 0)
-			(hide yes)
+		(fields_autoplaced yes)
+		(uuid "85b37af1-69e6-4dd0-9bf1-a9dff4f05f9c")
+		(property "Reference" "C5"
+			(at 113.157 46.99 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4000,8 +4275,8 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
-			(at 113.792 70.104 0)
+		(property "Value" "100nF"
+			(at 113.157 49.53 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4010,8 +4285,8 @@
 				)
 			)
 		)
-		(property "Footprint" ""
-			(at 114.3 73.66 0)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+			(at 113.03 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4022,7 +4297,88 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 73.66 0)
+			(at 113.03 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "capacitor, small US symbol"
+			(at 113.03 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "0ea01040-2edc-4a5b-8354-325fb13a52bd")
+		)
+		(pin "1"
+			(uuid "7e83305d-a332-4e67-96a0-d60cae473777")
+		)
+		(instances
+			(project "SmartBottle"
+				(path "/4646d1fa-f114-4d49-b2e0-cc2c1aa6d44b"
+					(reference "C5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 113.03 71.12 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9515eb2c-341d-4ac8-8173-d54d5450ed84")
+		(property "Reference" "#PWR02"
+			(at 113.03 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 112.522 67.564 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 113.03 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 113.03 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4033,7 +4389,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 114.3 73.66 0)
+			(at 113.03 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4044,7 +4400,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "814c6e7f-27b8-405d-9b32-fb90ab8f08b8")
+			(uuid "556a6069-22b6-465f-a609-bc02670df402")
 		)
 		(instances
 			(project "SmartBottle"
@@ -4056,8 +4412,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:Buzzer")
-		(at 99.06 52.07 180)
+		(lib_id "Connector:Conn_01x03_Socket")
+		(at 95.25 30.48 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4066,29 +4422,31 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "f2d0c032-7bc0-4a32-b8dc-ecaced66f79f")
-		(property "Reference" "BZ1"
-			(at 98.3049 44.45 0)
+		(uuid "96f45ad6-8940-4efe-b537-7465f6380386")
+		(property "Reference" "J2"
+			(at 96.52 29.2099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "Buzzer"
-			(at 98.3049 46.99 0)
+		(property "Value" "LED CONN"
+			(at 96.52 31.7499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" "Buzzer_Beeper:F_TMB_113New"
-			(at 99.695 54.61 90)
+		(property "Footprint" "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
+			(at 95.25 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4099,7 +4457,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.695 54.61 90)
+			(at 95.25 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4109,8 +4467,8 @@
 				)
 			)
 		)
-		(property "Description" "Buzzer, polarized"
-			(at 99.06 52.07 0)
+		(property "Description" "Generic connector, single row, 01x03, script generated"
+			(at 95.25 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4119,17 +4477,471 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(pin "3"
+			(uuid "cf96baae-b5fc-4124-a5c0-3d320219d46c")
 		)
 		(pin "1"
-			(uuid "d2baa7a8-17c5-4c88-a756-8beaf46a1736")
+			(uuid "2542c38e-1be8-481d-afbd-e36f34d77bfb")
 		)
 		(pin "2"
-			(uuid "b7f0c902-d0cc-4aff-95eb-c051e0294453")
+			(uuid "42a5a9e4-4a86-4684-9ad2-8be4f976760c")
 		)
 		(instances
 			(project "SmartBottle"
 				(path "/4646d1fa-f114-4d49-b2e0-cc2c1aa6d44b"
-					(reference "BZ1")
+					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Conn_01x02_Socket")
+		(at 64.77 74.93 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "98b5996b-d5e7-4ee6-968d-c3966d8794cb")
+		(property "Reference" "J6"
+			(at 66.04 73.0249 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SWITCH"
+			(at 66.04 75.5649 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
+			(at 64.77 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.77 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x02, script generated"
+			(at 64.77 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "2c9e8740-62ea-431c-98a1-12811e166b05")
+		)
+		(pin "1"
+			(uuid "cdc17058-7b21-4697-bc6d-5858338e3027")
+		)
+		(instances
+			(project "SmartBottle"
+				(path "/4646d1fa-f114-4d49-b2e0-cc2c1aa6d44b"
+					(reference "J6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 134.62 74.93 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9e240d6d-75a0-44e9-b49f-50ceeccc0511")
+		(property "Reference" "C1"
+			(at 138.43 72.7709 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C_Polarized"
+			(at 138.43 75.3109 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Radial_D10.0mm_H20.0mm_P5.00mm"
+			(at 135.5852 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 134.62 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "a18e314e-63f2-41df-a004-81da2a604508")
+		)
+		(pin "1"
+			(uuid "7e5f1ebc-fc02-4cf0-8c76-46e6ee953d31")
+		)
+		(instances
+			(project "SmartBottle"
+				(path "/4646d1fa-f114-4d49-b2e0-cc2c1aa6d44b"
+					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESP32-C3-SuperMini:ESP32-C3-SuperMini")
+		(at 134.62 53.34 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "bd7f9922-7bc8-4510-8ba2-e115bda1933e")
+		(property "Reference" "U1"
+			(at 134.62 70.358 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ESP32-C3-SuperMini"
+			(at 134.62 43.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "ESP32-C3-SuperMini:ESP32-C3-SuperMini"
+			(at 134.62 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 134.62 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "4"
+			(uuid "0d707c52-758a-4093-a2e0-e94caf02f03c")
+		)
+		(pin "7"
+			(uuid "9aaf0ad5-be30-4d8e-aeb0-6f5adb1d6037")
+		)
+		(pin "2"
+			(uuid "6b989ee3-665c-47ec-b004-25b8b39f9381")
+		)
+		(pin "8"
+			(uuid "7662861d-30eb-4b26-a59b-914c59497caf")
+		)
+		(pin "22"
+			(uuid "09eb62f5-8f29-47eb-ae22-5828462f03ec")
+		)
+		(pin "20"
+			(uuid "b93c0075-a920-4f44-bfa2-0a0636d2c28c")
+		)
+		(pin "10"
+			(uuid "6b57321a-fdab-40f0-b735-512ad5166dfb")
+		)
+		(pin "6"
+			(uuid "e02a453f-bdd4-4ad7-9708-8d8ad80fbd08")
+		)
+		(pin "3"
+			(uuid "81884e8f-d979-495f-9c2f-93445b220546")
+		)
+		(pin "21"
+			(uuid "f5ac22bb-76b3-4891-a68a-dfab1dfa7805")
+		)
+		(pin "23"
+			(uuid "781e4d10-6e0d-4b85-a0e2-84473f2aea2c")
+		)
+		(pin "24"
+			(uuid "ea3e03d0-547b-4fe3-907f-ca1e1be38eaf")
+		)
+		(pin "0"
+			(uuid "27552c2b-236b-4a3f-b26e-44c894ad7872")
+		)
+		(pin "1"
+			(uuid "a1ec4617-c03a-4367-a412-3563f35f6fac")
+		)
+		(pin "5"
+			(uuid "99738fff-7e66-4ba3-8c2c-c2e7bd0542ad")
+		)
+		(pin "9"
+			(uuid "55ef5f0a-3b34-4343-a7c7-e438e24355f6")
+		)
+		(instances
+			(project "SmartBottle"
+				(path "/4646d1fa-f114-4d49-b2e0-cc2c1aa6d44b"
+					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small_US")
+		(at 109.22 74.93 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "dc067314-65bf-44aa-985c-5f2c1f26c732")
+		(property "Reference" "C2"
+			(at 111.76 73.7869 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 111.76 76.3269 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+			(at 109.22 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 109.22 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "capacitor, small US symbol"
+			(at 109.22 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "9136c5d2-dcae-485c-ae74-1c0b6388c7ad")
+		)
+		(pin "1"
+			(uuid "32b84c36-78fa-4673-b957-4b4ffd21c87e")
+		)
+		(instances
+			(project "SmartBottle"
+				(path "/4646d1fa-f114-4d49-b2e0-cc2c1aa6d44b"
+					(reference "C2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Conn_01x02_Socket")
+		(at 40.64 43.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f6cc8a2b-3fdc-44d9-bc5b-536a2ebbbda5")
+		(property "Reference" "J5"
+			(at 41.91 43.1799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BATT"
+			(at 41.91 45.7199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
+			(at 40.64 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 40.64 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x02, script generated"
+			(at 40.64 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "aaebccb4-7e70-4272-8759-4e63f9c73542")
+		)
+		(pin "1"
+			(uuid "09651566-95aa-45fe-b1c9-339d465a7974")
+		)
+		(instances
+			(project "SmartBottle"
+				(path "/4646d1fa-f114-4d49-b2e0-cc2c1aa6d44b"
+					(reference "J5")
 					(unit 1)
 				)
 			)
