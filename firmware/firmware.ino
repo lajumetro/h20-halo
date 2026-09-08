@@ -55,7 +55,9 @@ int compare(const void* a, const void* b) {
 
 int bacaJarakFiltered() {
   if (!sensorOK) return -1; // sensor mati -> web tetap jalan, data kirim volume 0
-  int raw = sensor.readRangeContinuousMillimeters();
+  // Single-shot per panggilan (bukan continuous): hemat ~19mA kontinyu.
+  // /data hanya dipanggil saat browser refresh (detik), jadi latensi ~30ms oke.
+  int raw = sensor.readRangeSingleMillimeters();
   if (sensor.timeoutOccurred() || raw > 1200) return -1;
   bacaan[idxFilter] = raw;
   idxFilter = (idxFilter + 1) % FILTER_SIZE;
@@ -74,12 +76,16 @@ int hitungVolume(int jarak) {
 }
 
 void updateLED(int persen) {
+  // Progress bar: LED menyala = proporsional isi (rata-rata setengah dari
+  // semua-menyala) + tetap dibatasi LED_BRIGHTNESS. Hemat besar utk baterai.
   ring.clear();
   uint32_t warna;
   if (persen > 60)      warna = ring.Color(0, 200, 0);
   else if (persen > 20) warna = ring.Color(255, 165, 0);
   else                  warna = ring.Color(200, 0, 0);
-  for (int i = 0; i < NUM_LEDS; i++) ring.setPixelColor(i, warna);
+  int nyala = round((float)constrain(persen, 0, 100) / 100.0 * NUM_LEDS);
+  if ((persen > 0) && (nyala < 1)) nyala = 1; // isi >0 selalu ada 1 LED
+  for (int i = 0; i < nyala; i++) ring.setPixelColor(i, warna);
   ring.show();
 }
 
@@ -334,9 +340,10 @@ void setup() {
     sensorOK = false;
   } else {
     sensor.setTimeout(500);
-    sensor.startContinuous();
+    // Tanpa startContinuous: bacaJarakFiltered() pakai single-shot per request
+    // (hemat daya baterai, latensi tambahan ~30ms per /data tidak masalah).
     sensorOK = true;
-    Serial.println("Sensor OK!");
+    Serial.println("Sensor OK! (single-shot mode)");
   }
 
   for (int i = 0; i < NUM_LEDS; i++) ring.setPixelColor(i, ring.Color(0, 80, 0));
