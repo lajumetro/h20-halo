@@ -150,6 +150,7 @@ Calibration: `GET /kalibrasi` while empty & full → update `JARAK_KOSONG` / `JA
 
 | Symptom | Cause | Fix |
 |---|---|---|
+| iPhone won't join / drops immediately, laptop fine | No DNS from DHCP + no captive portal → iOS captive-detection fails and leaves the offline AP | Fixed: explicit DHCP range + DNS = gateway, wildcard DNSServer (`*` → 192.168.4.1). On iPhone: Forget network → rejoin → tap *Use Without Internet* when prompted |
 | `ERR_CONTENT_DECODING_FAILED 200` / black screen | Duplicate `Content-Encoding: gzip` header (manual + `streamFile()` auto-add in core 3.3.8) | Never `sendHeader("Content-Encoding","gzip")` before `streamFile()` — already fixed in this sketch |
 | `Refused to connect` / `Site can't be reached` but SSID visible | `while(1)` after failed `sensor.init()` → `server.begin()` never reached | Fixed: `sensorOK` flag, web keeps running and reports `jarak:-1` |
 | AP appears/disappears | `WiFi.setSleep(true)` / 21 dBm TX overdrive / LED power drop | `setSleep(false)`, 13 dBm TX, lower boot brightness (60/80), 5V 2A charger + short cable |

@@ -2,6 +2,7 @@
 #include <VL53L0X.h>
 #include <WiFi.h>
 #include <WebServer.h>
+#include <DNSServer.h>
 #include <LittleFS.h>
 #include <Adafruit_NeoPixel.h>
 #include <math.h>
@@ -21,6 +22,7 @@ const char* ap_password = "botolpintar"; // min 8 karakter
 VL53L0X sensor;
 bool sensorOK = false; // true hanya kalau VL53L0X berhasil init; webserver tetap jalan walau false
 WebServer server(80);
+DNSServer dnsServer; // captive portal: semua hostname -> 192.168.4.1 agar iPhone betah konek
 Adafruit_NeoPixel ring(NUM_LEDS, PIN_LED_RING, NEO_GRB + NEO_KHZ800);
 
 #define FILTER_SIZE 7
@@ -288,7 +290,10 @@ void setup() {
   // SuperMini: antena PCB kecil. TX 21dBm max malah overdrive PA -> sinyal cacat
   // (EVM buruk) sehingga beacon sulit di-decode HP/laptop. 13dBm lebih bersih.
   WiFi.setTxPower(WIFI_POWER_13dBm);
-  WiFi.softAPConfig(IPAddress(192,168,4,1), IPAddress(192,168,4,1), IPAddress(255,255,255,0));
+  // DHCP eksplisit + DNS = gateway. iPhone wajib dapat DNS dari DHCP,
+  // kalau tidak captive-detection-nya gagal dan iOS putus sendiri.
+  WiFi.softAPConfig(IPAddress(192,168,4,1), IPAddress(192,168,4,1), IPAddress(255,255,255,0),
+                    IPAddress(192,168,4,2), IPAddress(192,168,4,1));
   bool apOK = WiFi.softAP(ap_ssid, ap_password, 1, 0, 4); // channel 1 (propagasi paling baik), max 4 klien
   delay(500);
   Serial.print("TX Power: ");
@@ -342,9 +347,15 @@ void setup() {
 
   server.begin();
   Serial.println("Server started di http://192.168.4.1");
+  // Captive portal DNS: jawab semua query hostname dengan 192.168.4.1.
+  // iPhone/Android yang cek captive.apple.com / connectivitycheck.gstatic.com
+  // jadi dapat jawaban dan tidak langsung kabur dari AP tanpa internet ini.
+  dnsServer.start(53, "*", IPAddress(192,168,4,1));
+  Serial.println("DNS captive portal aktif (* -> 192.168.4.1)");
 }
 
 void loop() {
+  dnsServer.processNextRequest();
   server.handleClient();
   updateBuzzerNonBlocking();
   updateCariBotolNonBlocking();
