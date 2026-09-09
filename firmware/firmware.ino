@@ -224,19 +224,43 @@ bool serveGzipFile(String path) {
     Serial.println(gzPath);
     return false;
   }
-  Serial.print("SERVE: ");
+  size_t fileSize = f.size();
+  Serial.print("SERVE chunked: ");
   Serial.print(gzPath);
   Serial.print(" (");
-  Serial.print(f.size());
+  Serial.print(fileSize);
   Serial.println(" bytes)");
-  // JANGAN tambah sendHeader("Content-Encoding","gzip") di sini:
-  // streamFile() otomatis menambahkannya karena nama file berakhiran .gz
-  // (lihat _streamFileCore di core ESP32). Header ganda bikin Chrome
-  // decode 2x -> ERR_CONTENT_DECODING_FAILED.
-  server.sendHeader("Access-Control-Allow-Origin", "*");
-  server.sendHeader("Cache-Control", "public, max-age=3600");
-  server.streamFile(f, getContentType(path));
+
+  // Chunked manual: kirim 1KB per iterasi + delay 2ms antar chunk.
+  // Burst TX jadi pendek-pendek, cap/LDO sempat recover antar chunk.
+  // Kirim header HTTP manual via WiFiClient agar Content-Encoding tidak dobel
+  // (kalau pakai streamFile() core 3.x auto-tambah gzip header, tidak bisa dikontrol).
+  WiFiClient client = server.client();
+  String headers = "HTTP/1.1 200 OK\r\n";
+  headers += "Content-Type: " + getContentType(path) + "\r\n";
+  headers += "Content-Encoding: gzip\r\n";
+  headers += "Content-Length: " + String(fileSize) + "\r\n";
+  headers += "Cache-Control: public, max-age=3600\r\n";
+  headers += "Access-Control-Allow-Origin: *\r\n";
+  headers += "Connection: close\r\n\r\n";
+  client.print(headers);
+
+  // Kirim body dalam chunk 1KB
+  const size_t CHUNK = 1024;
+  uint8_t buf[CHUNK];
+  size_t sent = 0;
+  while (f.available()) {
+    size_t toRead = min((size_t)f.available(), CHUNK);
+    size_t r = f.read(buf, toRead);
+    if (r == 0) break;
+    client.write(buf, r);
+    sent += r;
+    delay(2); // jeda antar chunk: beri cap waktu recover
+  }
   f.close();
+  Serial.print("  sent: ");
+  Serial.print(sent);
+  Serial.println(" bytes OK");
   return true;
 }
 
@@ -307,7 +331,7 @@ void setup() {
   WiFi.setSleep(false); // cegah modem-sleep bikin AP hilang-muncul
   // SuperMini: antena PCB kecil. TX 21dBm max malah overdrive PA -> sinyal cacat
   // (EVM buruk) sehingga beacon sulit di-decode HP/laptop. 13dBm lebih bersih.
-  WiFi.setTxPower(WIFI_POWER_13dBm);
+  WiFi.setTxPower(WIFI_POWER_8_5dBm);  // turun dari 13dBm: burst arus TX -30-40mA, jarak ~3-5m cukup
   // DHCP eksplisit + DNS = gateway. iPhone wajib dapat DNS dari DHCP,
   // kalau tidak captive-detection-nya gagal dan iOS putus sendiri.
   WiFi.softAPConfig(IPAddress(192,168,4,1), IPAddress(192,168,4,1), IPAddress(255,255,255,0),
