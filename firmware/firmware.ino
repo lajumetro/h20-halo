@@ -20,8 +20,8 @@ const char* ap_password = "botolpintar"; // min 8 karakter
 // Naikkan ke 255 hanya jika power dari charger 5V 2A.
 #define LED_BRIGHTNESS 100
 
-#define JARAK_KOSONG  295
-#define JARAK_PENUH   118
+#define JARAK_KOSONG  272
+#define JARAK_PENUH   70
 #define KAPASITAS_ML  700
 
 VL53L0X sensor;
@@ -48,6 +48,75 @@ uint16_t cariBotolHue = 0;
 const unsigned long CARI_BOTOL_DURASI = 3000;
 const unsigned long CARI_BOTOL_FRAME  = 15;
 const uint16_t CARI_BOTOL_HUE_STEP    = 300;
+
+// ================== STATUS KONEKSI (LED) ==================
+// Dipantau tiap loop() lewat WiFi.softAPgetStationNum() (jumlah HP yang connect
+// ke AP) -> jadi bisa gonta-ganti kapan aja, gak cuma sekali pas boot.
+// - Belum ada HP connect / baru disconnect -> ungu berjalan
+// - Baru aja connect                       -> hijau full sebentar (flash konfirmasi)
+// - Sudah connect & flash-nya kelar         -> dibiarin, updateLED() dari /data yg pegang ring
+bool sudahTerhubung = false;
+unsigned long tungguFrameTimer = 0;
+int tungguPosisi = 0;
+const unsigned long TUNGGU_FRAME = 60; // makin kecil = geser makin cepat
+const int TUNGGU_EKOR = 4;             // panjang "ekor" ungu yang berjalan
+
+bool flashHijauAktif = false;
+unsigned long flashHijauMulai = 0;
+const unsigned long FLASH_HIJAU_DURASI = 1500; // lama hijau full nyala pas baru connect
+
+void updateAnimasiTungguKoneksi() {
+  if (millis() - tungguFrameTimer < TUNGGU_FRAME) return;
+  tungguFrameTimer = millis();
+
+  ring.clear();
+  for (int i = 0; i < TUNGGU_EKOR; i++) {
+    int pos = (tungguPosisi - i + NUM_LEDS) % NUM_LEDS;
+    uint8_t fade = 255 - (i * (255 / TUNGGU_EKOR)); // makin jauh dari kepala, makin redup
+    uint8_t r = (uint8_t)((uint16_t)150 * fade / 255);
+    uint8_t g = (uint8_t)((uint16_t)0   * fade / 255);
+    uint8_t b = (uint8_t)((uint16_t)220 * fade / 255); // ungu
+    ring.setPixelColor(pos, ring.Color(r, g, b));
+  }
+  ring.show();
+
+  tungguPosisi = (tungguPosisi + 1) % NUM_LEDS;
+}
+
+void mulaiFlashHijau() {
+  flashHijauAktif = true;
+  flashHijauMulai = millis();
+  ring.clear();
+  for (int i = 0; i < NUM_LEDS; i++) ring.setPixelColor(i, ring.Color(0, 200, 0));
+  ring.show();
+}
+
+void updateFlashHijauNonBlocking() {
+  if (!flashHijauAktif) return;
+  if (millis() - flashHijauMulai >= FLASH_HIJAU_DURASI) {
+    flashHijauAktif = false; // abis ini updateLED() dari /data berikutnya yang ambil alih
+  }
+}
+
+void updateStatusKoneksi() {
+  if (cariBotolAktif) return; // animasi cari botol prioritas, jangan diganggu
+
+  bool klienSekarang = (WiFi.softAPgetStationNum() > 0);
+
+  if (klienSekarang && !sudahTerhubung) {
+    sudahTerhubung = true;
+    mulaiFlashHijau();
+  } else if (!klienSekarang && sudahTerhubung) {
+    sudahTerhubung = false;
+    flashHijauAktif = false;
+  }
+
+  if (!sudahTerhubung) {
+    updateAnimasiTungguKoneksi();
+  } else if (flashHijauAktif) {
+    updateFlashHijauNonBlocking();
+  }
+}
 
 int compare(const void* a, const void* b) {
   return (*(int*)a - *(int*)b);
@@ -76,16 +145,17 @@ int hitungVolume(int jarak) {
 }
 
 void updateLED(int persen) {
-  // Progress bar: LED menyala = proporsional isi (rata-rata setengah dari
-  // semua-menyala) + tetap dibatasi LED_BRIGHTNESS. Hemat besar utk baterai.
+  // Full-ring status: semua LED nyala 1 warna sesuai band persen.
+  // 0% ikut masuk band <50 -> merah (bukan mati lagi).
   ring.clear();
+  int p = constrain(persen, 0, 100);
+
   uint32_t warna;
-  if (persen > 60)      warna = ring.Color(0, 200, 0);
-  else if (persen > 20) warna = ring.Color(255, 165, 0);
-  else                  warna = ring.Color(200, 0, 0);
-  int nyala = round((float)constrain(persen, 0, 100) / 100.0 * NUM_LEDS);
-  if ((persen > 0) && (nyala < 1)) nyala = 1; // isi >0 selalu ada 1 LED
-  for (int i = 0; i < nyala; i++) ring.setPixelColor(i, warna);
+  if (p < 50)        warna = ring.Color(200, 0, 0);    // 0-49%: merah, ayo minum
+  else if (p < 100)  warna = ring.Color(255, 165, 0);  // 50-99%: kuning
+  else               warna = ring.Color(0, 200, 0);    // 100%: hijau, penuh
+
+  for (int i = 0; i < NUM_LEDS; i++) ring.setPixelColor(i, warna);
   ring.show();
 }
 
@@ -165,7 +235,9 @@ void handleData() {
   else if (persen > 20) status = "Perlu Minum";
   else                  status = "Dehidrasi";
 
-  if (!cariBotolAktif) updateLED(persen);
+  // Ring cuma dipegang updateLED() kalau lagi gak ada animasi lain yang jalan
+  // (cari botol / ungu nunggu koneksi / flash hijau konfirmasi connect).
+  if (!cariBotolAktif && sudahTerhubung && !flashHijauAktif) updateLED(persen);
 
   String json = "{";
   json += "\"volume\":"  + String(volume) + ",";
@@ -349,14 +421,10 @@ void setup() {
   Serial.print("SSID: "); Serial.println(ap_ssid);
   Serial.print("IP  : "); Serial.println(ip);
 
-  // Tes LED boot pakai intensitas rendah agar tidak brownout (12 LED @ brightness
-  // penuh + radio TX max bisa >500mA dan bikin ESP restart sehingga SSID hilang-muncul).
-  // Kalau nanti power sudah kuat (charger 5V 2A langsung), boleh naikkan lagi.
-  for (int i = 0; i < NUM_LEDS; i++) ring.setPixelColor(i, ring.Color(0, 60, 0));
-  ring.show();
-  delay(500);
-  ring.clear();
-  ring.show();
+  // Catatan: dulu di sini ada 2 kali flash hijau statis sebagai indikator boot.
+  // Sekarang LED-nya dipegang updateStatusKoneksi() yang dipanggil tiap loop()
+  // -> otomatis ungu berjalan selama belum ada HP yang connect ke AP, jadi
+  // sengaja tidak ada delay/flash LED lagi di sini.
 
   Wire.begin(8, 9);
   if (!sensor.init()) {
@@ -369,12 +437,6 @@ void setup() {
     sensorOK = true;
     Serial.println("Sensor OK! (single-shot mode)");
   }
-
-  for (int i = 0; i < NUM_LEDS; i++) ring.setPixelColor(i, ring.Color(0, 80, 0));
-  ring.show();
-  delay(1000);
-  ring.clear();
-  ring.show();
 
   // Endpoint data JSON (dipanggil dari dalam app React yang di-serve di bawah)
   // Didaftarkan SETELAH sensor init tapi server.begin() di bawah tidak lagi
@@ -402,4 +464,5 @@ void loop() {
   server.handleClient();
   updateBuzzerNonBlocking();
   updateCariBotolNonBlocking();
+  updateStatusKoneksi();
 }
