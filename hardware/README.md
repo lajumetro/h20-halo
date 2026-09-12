@@ -1,8 +1,6 @@
-# h20-halo Hardware (KiCad REV2)
+# h20-halo Hardware (KiCad)
 
 PCB design for the h20-halo project. ESP32-C3 SuperMini with VL53L0X, WS2812B LED ring, TP4056 charging circuit, and buzzer.
-
-REV2 replaces an earlier incorrect upload.
 
 ## Preview
 

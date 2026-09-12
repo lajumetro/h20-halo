@@ -3,7 +3,7 @@
 ESP32-C3 SuperMini smart water bottle — measures water level via VL53L0X, displays status on a WS2812B LED ring, and serves a web UI over a self-hosted WiFi AP. No internet required.
 
 Full firmware docs: [`firmware/README.md`](firmware/README.md)  
-Hardware (KiCad REV2): [`hardware/`](hardware/)
+Hardware (KiCad): [`hardware/`](hardware/)
 
 ## Quick Start
 
