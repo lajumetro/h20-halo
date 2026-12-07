@@ -32,3 +32,17 @@ _autosave-*
 Thumbs.db
 desktop.ini
 .DS_Store
+
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor / tool leftovers
+.theia/
+.commandcode/
+
+# Local experiments, not part of the published repo
+firmware_ble/
+smartbottle_ws2812b/
+Testled/
