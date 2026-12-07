@@ -21,9 +21,9 @@ through LittleFS.
 
 | Home | Analysis | Streak | Settings |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/01-home.jpg" width="200"> | <img src="docs/screenshots/02-analysis-profile.jpg" width="200"> | <img src="docs/screenshots/04-streak.jpg" width="200"> | <img src="docs/screenshots/06-settings-device.jpg" width="200"> |
+| <img src="docs/screenshots/01-home.jpg" width="200"> | <img src="docs/screenshots/03-analysis-profile.jpg" width="200"> | <img src="docs/screenshots/05-streak.jpg" width="200"> | <img src="docs/screenshots/07-settings-device.jpg" width="200"> |
 | Daily intake and live bottle volume | Daily water target from body profile | Weekly streak and badges | Reminders, device IP, Find My Bottle |
-| | <img src="docs/screenshots/03-analysis-result.jpg" width="200"> | <img src="docs/screenshots/05-streak-badges.jpg" width="200"> | <img src="docs/screenshots/07-settings-connection.jpg" width="200"> |
+| <img src="docs/screenshots/02-home-intake.jpg" width="200"> | <img src="docs/screenshots/04-analysis-result.jpg" width="200"> | <img src="docs/screenshots/06-streak-badges.jpg" width="200"> | <img src="docs/screenshots/08-settings-connection.jpg" width="200"> |
 
 ## Quick start
 
