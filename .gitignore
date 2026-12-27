@@ -46,3 +46,8 @@ __pycache__/
 firmware_ble/
 smartbottle_ws2812b/
 Testled/
+
+# V2 is published as pictures only
+hardware/SmartBottle_V2/*
+!hardware/SmartBottle_V2/README.md
+!hardware/SmartBottle_V2/preview/

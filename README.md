@@ -35,7 +35,7 @@ through LittleFS.
 
 ```
 firmware/             ESP32-C3 WiFi sketch and LittleFS web assets
-hardware/             KiCad schematics and PCBs (V2 and V1), plus preview renders
+hardware/             V2 board pictures, V1 KiCad schematic and PCB
 ```
 
 - Firmware details, API, battery notes: [`firmware/README.md`](firmware/README.md)

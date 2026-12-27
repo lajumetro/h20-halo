@@ -1,4 +1,4 @@
-# h20-halo Hardware (KiCad)
+# h20-halo Hardware
 
 PCB designs for the h20-halo project: ESP32-C3, VL53L0X, WS2812B LED ring, TP4056 charging circuit, and buzzer.
 
@@ -11,7 +11,7 @@ PCB designs for the h20-halo project: ESP32-C3, VL53L0X, WS2812B LED ring, TP405
 
 ![SmartBottle V2, connector side](SmartBottle_V2/preview/pcb-3d-top.png)
 
-Circuit, connectors, and upload steps for V2 are in [`SmartBottle_V2/README.md`](SmartBottle_V2/README.md).
+Circuit, connectors, and upload steps for V2 are in [`SmartBottle_V2/README.md`](SmartBottle_V2/README.md). V2 is shown as pictures only.
 
 ## V1
 
