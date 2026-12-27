@@ -50,7 +50,7 @@ bursts on battery.
 | Power | 5V 1 to 2 A | Use a short, thick cable. Thin laptop USB cables can brownout under WiFi TX plus LED peaks |
 
 Do not mount the board inside a metal bottle. The PCB antenna needs clearance.
-Use the plastic top cap or a board with an external antenna.
+Use the base of the printed case, below the bottle, or a board with an external antenna.
 
 ## Repo Layout
 

@@ -42,6 +42,6 @@ Open `SmartBottle.kicad_pro` with KiCad 7 or later.
 
 ### Notes
 
-- The ESP32-C3 PCB antenna requires copper clearance. Place the board in the plastic top cap, not inside the metal bottle body.
+- The ESP32-C3 PCB antenna requires copper clearance. Place the board in the base of the printed case, not inside the metal bottle body.
 - Power the 5V rail for peak LED and WiFi TX load. See `firmware/README.md` for battery considerations.
 - 3D models (`.step`, `.stl`) and KiCad auto-backups are excluded from version control (see `.gitignore`).

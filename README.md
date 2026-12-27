@@ -61,8 +61,8 @@ V2 has passed ERC and DRC but has not been built yet. It keeps the pins of V1, s
 the firmware is the same. V1, with the ESP32-C3 SuperMini and TP4056 modules, is
 still in [`hardware/SmartBottle`](hardware/SmartBottle).
 
-Mount the board in the plastic cap. The PCB antenna needs clearance from the
-metal bottle body.
+Mount the board in the base of the printed case, below the bottle. The PCB antenna
+needs clearance from the metal bottle body.
 
 ## Calibration
 

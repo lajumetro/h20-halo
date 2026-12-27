@@ -59,6 +59,6 @@ To upload through J7, hold BOOT, press and release RESET, then release BOOT. The
 ## Notes
 
 - This board has passed ERC and DRC but has not been built or tested yet.
-- Keep metal away from the ESP32 antenna. Place the board in the plastic top cap, not inside the metal bottle body.
+- Keep metal away from the ESP32 antenna. Place the board in the base of the printed case, not inside the metal bottle body.
 - R11 holds IO2 high during boot, so the buzzer can beep briefly at power-on.
 - When etching at home, use only `B.Cu` and solder wires in place of the `F.Cu` lines.
