@@ -1,8 +1,19 @@
 # h20-halo Hardware (KiCad)
 
-PCB design for the h20-halo project. ESP32-C3 SuperMini with VL53L0X, WS2812B LED ring, TP4056 charging circuit, and buzzer.
+PCB designs for the h20-halo project: ESP32-C3, VL53L0X, WS2812B LED ring, TP4056 charging circuit, and buzzer.
 
-## Preview
+| Version | Board | Status |
+|---|---|---|
+| [V2](SmartBottle_V2/README.md) | Single board, ESP32-C3-WROOM-02 soldered on | Passed ERC and DRC, not built yet |
+| [V1](#v1) | ESP32-C3 SuperMini and TP4056 modules | Previous version |
+
+![SmartBottle V2, ESP32 side](SmartBottle_V2/preview/pcb-3d-bottom.png)
+
+![SmartBottle V2, connector side](SmartBottle_V2/preview/pcb-3d-top.png)
+
+Circuit, connectors, and upload steps for V2 are in [`SmartBottle_V2/README.md`](SmartBottle_V2/README.md).
+
+## V1
 
 ![PCB top](SmartBottle/preview/pcb-top.png)
 
@@ -18,7 +29,7 @@ kicad-cli pcb render --output hardware/SmartBottle/preview/pcb-top.png --width 1
 kicad-cli pcb render --output hardware/SmartBottle/preview/pcb-bottom.png --width 1920 --height 1280 --side bottom SmartBottle.kicad_pcb
 ```
 
-## Files
+### Files
 
 | File | Description |
 |---|---|
@@ -29,7 +40,7 @@ kicad-cli pcb render --output hardware/SmartBottle/preview/pcb-bottom.png --widt
 
 Open `SmartBottle.kicad_pro` with KiCad 7 or later.
 
-## Notes
+### Notes
 
 - The ESP32-C3 PCB antenna requires copper clearance. Place the board in the plastic top cap, not inside the metal bottle body.
 - Power the 5V rail for peak LED and WiFi TX load. See `firmware/README.md` for battery considerations.

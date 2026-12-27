@@ -1,10 +1,10 @@
 # h20-halo
 
-ESP32-C3 SuperMini smart water bottle. Measures water level with a VL53L0X ToF
+ESP32-C3 smart water bottle. Measures water level with a VL53L0X ToF
 sensor, shows fill status on a 12-LED WS2812B ring, and serves a web UI over its
 own WiFi access point. No router, no internet.
 
-![PCB top](hardware/SmartBottle/preview/pcb-top.png)
+![SmartBottle V2 board, ESP32 side](hardware/SmartBottle_V2/preview/pcb-3d-bottom.png)
 
 ## How it works
 
@@ -35,7 +35,7 @@ through LittleFS.
 
 ```
 firmware/             ESP32-C3 WiFi sketch and LittleFS web assets
-hardware/             KiCad schematic and PCB, plus preview renders
+hardware/             KiCad schematics and PCBs (V2 and V1), plus preview renders
 ```
 
 - Firmware details, API, battery notes: [`firmware/README.md`](firmware/README.md)
@@ -43,13 +43,23 @@ hardware/             KiCad schematic and PCB, plus preview renders
 
 ## Hardware
 
+![SmartBottle V2 board, connector side](hardware/SmartBottle_V2/preview/pcb-3d-top.png)
+
+V2 is one round, single-layer board with a bottle-cap edge. The ESP32-C3 and
+charger modules of V1 are now parts soldered straight onto it.
+
 | Part | Role |
 |---|---|
-| ESP32-C3 SuperMini | MCU with WiFi soft AP |
+| ESP32-C3-WROOM-02 | MCU with WiFi soft AP |
 | VL53L0X | Time-of-flight distance sensor |
 | WS2812B ring, 12 LEDs | Fill status and find-me animation |
 | Active buzzer | Audible find-me cue |
-| TP4056 | LiPo charging |
+| TP4056, DW01A, FS8205 | LiPo charging and protection |
+| MT3608, AMS1117-3.3 | 5 V and 3.3 V rails |
+
+V2 has passed ERC and DRC but has not been built yet. It keeps the pins of V1, so
+the firmware is the same. V1, with the ESP32-C3 SuperMini and TP4056 modules, is
+still in [`hardware/SmartBottle`](hardware/SmartBottle).
 
 Mount the board in the plastic cap. The PCB antenna needs clearance from the
 metal bottle body.
