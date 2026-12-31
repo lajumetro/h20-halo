@@ -1,10 +1,16 @@
-# h20-halo
+# H20 Halo
 
-ESP32-C3 smart water bottle. Measures water level with a VL53L0X ToF
-sensor, shows fill status on a 12-LED WS2812B ring, and serves a web UI over its
-own WiFi access point. No router, no internet.
+A water bottle that knows how full it is. An ESP32-C3 measures the water with a
+VL53L0X distance sensor, shows the level on 12 LEDs, and serves its own app over
+WiFi. No router, no internet.
 
-![SmartBottle V2 board, ESP32 side](hardware/SmartBottle_V2/preview/pcb-3d-bottom.png)
+![Assembly: bottle, board, battery and lid go into the printed case, then the LEDs light up](cad/preview/assembly.gif)
+
+| Folder | What is in it |
+|---|---|
+| [`firmware/`](firmware/README.md) | ESP32-C3 sketch, web app files, API and battery notes |
+| [`hardware/`](hardware/README.md) | V2 board pictures, V1 KiCad schematic and PCB |
+| [`cad/`](cad/README.md) | Case and lid for 3D printing, exploded view, dimensions |
 
 ## How it works
 
@@ -31,19 +37,19 @@ through LittleFS.
 2. Open `http://192.168.4.1/` (HTTP, not HTTPS).
 3. Open `/setting`, enter `192.168.4.1` as the device IP, save.
 
-## Layout
+## Case
 
-```
-firmware/             ESP32-C3 WiFi sketch and LittleFS web assets
-hardware/             V2 board pictures, V1 KiCad schematic and PCB
-```
+![Exploded view of the bottle with numbered parts](cad/preview/exploded.png)
 
-- Firmware details, API, battery notes: [`firmware/README.md`](firmware/README.md)
-- Board design: [`hardware/README.md`](hardware/README.md)
+The steel bottle slides into a printed case. The board and battery sit in the
+base, behind a screw lid. The part list, assembly steps and STL files are in
+[`cad/`](cad/README.md).
 
 ## Hardware
 
-![SmartBottle V2 board, connector side](hardware/SmartBottle_V2/preview/pcb-3d-top.png)
+| ESP32 side | Connector side |
+|:---:|:---:|
+| ![V2 board, ESP32 side](hardware/SmartBottle_V2/preview/pcb-3d-bottom.png) | ![V2 board, connector side](hardware/SmartBottle_V2/preview/pcb-3d-top.png) |
 
 V2 is one round, single-layer board with a bottle-cap edge. The ESP32-C3 and
 charger modules of V1 are now parts soldered straight onto it.
@@ -61,8 +67,8 @@ V2 has passed ERC and DRC but has not been built yet. It keeps the pins of V1, s
 the firmware is the same. V1, with the ESP32-C3 SuperMini and TP4056 modules, is
 still in [`hardware/SmartBottle`](hardware/SmartBottle).
 
-Mount the board in the base of the printed case, below the bottle. The PCB antenna
-needs clearance from the metal bottle body.
+The board goes in the base of the case, below the bottle, because the antenna needs
+clearance from the metal.
 
 ## Calibration
 

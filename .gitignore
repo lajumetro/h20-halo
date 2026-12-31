@@ -51,3 +51,6 @@ Testled/
 hardware/SmartBottle_V2/*
 !hardware/SmartBottle_V2/README.md
 !hardware/SmartBottle_V2/preview/
+
+# Printed case
+!cad/*.stl
