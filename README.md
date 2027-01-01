@@ -4,7 +4,7 @@ A water bottle that knows how full it is. An ESP32-C3 measures the water with a
 VL53L0X distance sensor, shows the level on 12 LEDs, and serves its own app over
 WiFi. No router, no internet.
 
-![Assembly: bottle, board, battery and lid go into the printed case, then the LEDs light up](cad/preview/assembly.gif)
+![Assembly: bottle, board, battery and lid go into the printed case, then the LEDs light up](cad/preview/assembly.webp)
 
 | Folder | What is in it |
 |---|---|

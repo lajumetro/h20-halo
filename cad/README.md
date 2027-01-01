@@ -3,7 +3,7 @@
 3D-printed case for the bottle. The steel bottle slides in from the top, the board and battery sit in the base, and a screw lid closes it from below. The case and lid were modelled by
 [SirMirzaa](https://github.com/SirMirzaa).
 
-![Assembly, from separate parts to the finished bottle](preview/assembly.gif)
+![Assembly, from separate parts to the finished bottle](preview/assembly.webp)
 
 ## Files
 
